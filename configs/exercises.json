@@ -1,0 +1,925 @@
+{
+  "schema_version": 3,
+  "scope_version": "3.0",
+  "num_exercise_classes": 13,
+  "exercises": [
+    {
+      "id": "E01",
+      "slug": "bodyweight_squat",
+      "name": "Bodyweight Squat",
+      "category": "bodyweight",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "side",
+        "diagonal"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "visibility_policy": "single_reliable_side",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "standing",
+        "lowered",
+        "standing"
+      ],
+      "phase_signal": "knee_angle",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "shallow_depth",
+        "trunk_lean"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "seven",
+        "rehab24",
+        "rehab26"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 0,
+      "turkish_name": "Ağırlıksız squat",
+      "scope_version": "3.0",
+      "source_exercise_ids": {
+        "rehab24": "6",
+        "rehab26": "6"
+      },
+      "initial_position": "standing",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "full_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "source_class_labels": {
+        "seven": "squat"
+      },
+      "detailed_error_labels": {
+        "rehab26": [
+          "ERR_KNEES_INSIDE",
+          "ERR_TORSO_TO_SIDE",
+          "ERR_SHALLOW_SQUAT",
+          "ERR_KNEES_FORWARD",
+          "ERR_LIFTED_HEELS"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "slug": "push_up",
+      "name": "Push-up",
+      "category": "bodyweight",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "side"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "visibility_policy": "single_reliable_side",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "extended",
+        "lowered",
+        "extended"
+      ],
+      "phase_signal": "elbow_angle",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "hip_sag",
+        "incomplete_lowering"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "seven"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 1,
+      "turkish_name": "Şınav",
+      "scope_version": "3.0",
+      "source_exercise_ids": {},
+      "initial_position": "hands_and_feet_on_floor",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "full_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "source_class_labels": {
+        "seven": "push_up"
+      },
+      "detailed_error_labels": {}
+    },
+    {
+      "id": "E03",
+      "slug": "alternating_dumbbell_biceps_curl",
+      "name": "Alternating Dumbbell Biceps Curl",
+      "category": "dumbbell",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "front",
+        "diagonal"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "visibility_policy": "bilateral",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "arm_extended",
+        "flexed",
+        "arm_extended"
+      ],
+      "phase_signal": "elbow_angle_per_arm",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "elbow_drift",
+        "trunk_swing"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "seven"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 2,
+      "turkish_name": "Dönüşümlü dambıl curl",
+      "scope_version": "3.0",
+      "source_exercise_ids": {},
+      "initial_position": "standing_arms_down",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle_per_side",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "source_class_labels": {
+        "seven": "bicep_curl"
+      },
+      "detailed_error_labels": {}
+    },
+    {
+      "id": "E04",
+      "slug": "dumbbell_shoulder_press",
+      "name": "Dumbbell Shoulder Press",
+      "category": "dumbbell",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "front",
+        "diagonal"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "visibility_policy": "bilateral",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "rack",
+        "extended",
+        "rack"
+      ],
+      "phase_signal": "elbow_angle_and_wrist_height",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "asymmetry",
+        "incomplete_extension"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "seven"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 3,
+      "turkish_name": "Dambıl omuz press",
+      "scope_version": "3.0",
+      "source_exercise_ids": {},
+      "initial_position": "standing_rack",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "source_class_labels": {
+        "seven": "shoulder"
+      },
+      "detailed_error_labels": {}
+    },
+    {
+      "id": "E05",
+      "slug": "bent_over_dumbbell_row",
+      "name": "Bent-over Dumbbell Row",
+      "category": "dumbbell",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "side",
+        "diagonal"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee"
+      ],
+      "visibility_policy": "single_reliable_side",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "extended",
+        "pulled",
+        "extended"
+      ],
+      "phase_signal": "elbow_angle",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "trunk_movement",
+        "incomplete_pull"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "seven"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 4,
+      "turkish_name": "Eğilerek dambıl çekişi",
+      "scope_version": "3.0",
+      "source_exercise_ids": {},
+      "initial_position": "hinged_torso_arms_down",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee"
+      ],
+      "source_class_labels": {
+        "seven": "back"
+      },
+      "detailed_error_labels": {}
+    },
+    {
+      "id": "E06",
+      "slug": "overhead_triceps_extension",
+      "name": "Overhead Triceps Extension",
+      "category": "dumbbell",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "side",
+        "diagonal"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "visibility_policy": "single_reliable_side",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "extended",
+        "flexed",
+        "extended"
+      ],
+      "phase_signal": "elbow_angle",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "elbow_drift",
+        "incomplete_extension"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "seven"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 5,
+      "turkish_name": "Baş üstü dambıl arka kol açışı",
+      "scope_version": "3.0",
+      "source_exercise_ids": {},
+      "initial_position": "upper_arm_overhead",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "source_class_labels": {
+        "seven": "tricep"
+      },
+      "detailed_error_labels": {}
+    },
+    {
+      "id": "E07",
+      "slug": "dumbbell_side_bend",
+      "name": "Dumbbell Side Bend",
+      "category": "dumbbell",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "front"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee"
+      ],
+      "visibility_policy": "bilateral",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "neutral",
+        "side_bend",
+        "neutral"
+      ],
+      "phase_signal": "trunk_lateral_angle",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "trunk_rotation",
+        "incomplete_bend"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "seven"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 6,
+      "turkish_name": "Dambıl ile yana eğilme",
+      "scope_version": "3.0",
+      "source_exercise_ids": {},
+      "initial_position": "standing_neutral",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee"
+      ],
+      "source_class_labels": {
+        "seven": "abs"
+      },
+      "detailed_error_labels": {}
+    },
+    {
+      "id": "E08",
+      "slug": "incline_push_up",
+      "name": "Incline Push-up",
+      "category": "functional",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "side"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "visibility_policy": "single_reliable_side",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "extended",
+        "lowered",
+        "extended"
+      ],
+      "phase_signal": "elbow_angle",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "hip_sag",
+        "incomplete_lowering"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "rehab24"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 7,
+      "turkish_name": "Eğimli şınav",
+      "scope_version": "3.0",
+      "source_exercise_ids": {
+        "rehab24": "3"
+      },
+      "initial_position": "hands_supported_on_table",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "full_body"
+      ],
+      "support_requirement": "hands_on_table; source inclines are distinct from standard floor push-up",
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "source_class_labels": {},
+      "detailed_error_labels": {}
+    },
+    {
+      "id": "E09",
+      "slug": "stationary_lunge",
+      "name": "Stationary Lunge",
+      "category": "functional",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "recommended_views": [
+        "diagonal",
+        "side"
+      ],
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "visibility_policy": "bilateral",
+      "visibility_threshold_candidate": 0.7,
+      "phase_sequence": [
+        "split_stance",
+        "lowered",
+        "split_stance"
+      ],
+      "phase_signal": "knee_angle_in_fixed_split_stance",
+      "thresholds": null,
+      "candidate_error_codes": [
+        "shallow_depth",
+        "trunk_lean"
+      ],
+      "error_rules_status": "not_validated",
+      "candidate_dataset_ids": [
+        "rehab24"
+      ],
+      "ghost_asset": null,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "class_index": 8,
+      "turkish_name": "Sabit hamle",
+      "scope_version": "3.0",
+      "source_exercise_ids": {
+        "rehab24": "5"
+      },
+      "initial_position": "stationary_split_stance",
+      "trained_side": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "counting_policy": "one_complete_cycle_per_side",
+      "required_frame_regions": [
+        "full_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "source_class_labels": {},
+      "detailed_error_labels": {}
+    },
+    {
+      "required_landmarks": [
+        "right_shoulder",
+        "right_elbow",
+        "right_wrist",
+        "right_hip",
+        "left_shoulder",
+        "left_hip"
+      ],
+      "recommended_views": [
+        "front",
+        "diagonal"
+      ],
+      "visibility_policy": "right_side",
+      "phase_signal": "shoulder_abduction",
+      "candidate_error_codes": [
+        "bent_elbow",
+        "low_abduction",
+        "shoulder_elevation"
+      ],
+      "thresholds": null,
+      "id": "E10",
+      "class_index": 9,
+      "slug": "standing_arm_abduction",
+      "name": "Standing Arm Abduction",
+      "turkish_name": "Ayakta yana kol kaldırma",
+      "category": "functional",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "scope_version": "3.0",
+      "candidate_dataset_ids": [
+        "rehab24",
+        "rehab26"
+      ],
+      "source_exercise_ids": {
+        "rehab24": "1",
+        "rehab26": "1"
+      },
+      "phase_sequence": [
+        "arm_down",
+        "arm_raised_sideways",
+        "arm_down"
+      ],
+      "initial_position": "standing_right_arm_down",
+      "trained_side": "right",
+      "ghost_asset": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "visibility_threshold_candidate": 0.7,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "error_rules_status": "not_validated",
+      "counting_policy": "one_complete_cycle_per_side",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "right_shoulder",
+        "right_elbow",
+        "right_wrist",
+        "right_hip",
+        "left_shoulder",
+        "left_hip"
+      ],
+      "source_class_labels": {},
+      "detailed_error_labels": {
+        "rehab26": [
+          "ERR_ARM_FORWARD",
+          "ERR_ELEVATED_SHOULDER",
+          "ERR_HEAD_TO_SIDE",
+          "ERR_LOW_ABDUCTION",
+          "ERR_BENT_ARM"
+        ]
+      }
+    },
+    {
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "recommended_views": [
+        "front",
+        "diagonal"
+      ],
+      "visibility_policy": "source_side",
+      "phase_signal": "hip_abduction",
+      "candidate_error_codes": [
+        "trunk_lean",
+        "bent_knee",
+        "limited_abduction"
+      ],
+      "thresholds": null,
+      "id": "E11",
+      "class_index": 10,
+      "slug": "standing_leg_abduction",
+      "name": "Standing Leg Abduction",
+      "turkish_name": "Ayakta yana bacak kaldırma",
+      "category": "functional",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "scope_version": "3.0",
+      "candidate_dataset_ids": [
+        "rehab24"
+      ],
+      "source_exercise_ids": {
+        "rehab24": "4"
+      },
+      "phase_sequence": [
+        "leg_neutral",
+        "abducted",
+        "leg_neutral"
+      ],
+      "initial_position": "standing_supported_leg",
+      "trained_side": "source_defined_left_or_right",
+      "ghost_asset": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "visibility_threshold_candidate": 0.7,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "error_rules_status": "not_validated",
+      "counting_policy": "one_complete_cycle_per_side",
+      "required_frame_regions": [
+        "full_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "source_class_labels": {},
+      "detailed_error_labels": {}
+    },
+    {
+      "required_landmarks": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "recommended_views": [
+        "front"
+      ],
+      "visibility_policy": "bilateral",
+      "phase_signal": "elbow_angle_and_arm_height",
+      "candidate_error_codes": [
+        "incomplete_V",
+        "incomplete_W",
+        "asymmetry"
+      ],
+      "thresholds": null,
+      "id": "E12",
+      "class_index": 11,
+      "slug": "arm_vw",
+      "name": "Arm V-W",
+      "turkish_name": "V-W kol egzersizi",
+      "category": "functional",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "scope_version": "3.0",
+      "candidate_dataset_ids": [
+        "rehab24"
+      ],
+      "source_exercise_ids": {
+        "rehab24": "2"
+      },
+      "phase_sequence": [
+        "V",
+        "W",
+        "V"
+      ],
+      "initial_position": "arms_in_V",
+      "trained_side": "bilateral",
+      "ghost_asset": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "visibility_threshold_candidate": 0.7,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "error_rules_status": "not_validated",
+      "counting_policy": "one_complete_cycle",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_elbow",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip"
+      ],
+      "source_class_labels": {},
+      "detailed_error_labels": {}
+    },
+    {
+      "required_landmarks": [
+        "right_ear",
+        "right_shoulder",
+        "right_elbow",
+        "right_wrist",
+        "right_hip",
+        "left_shoulder",
+        "left_hip"
+      ],
+      "recommended_views": [
+        "side",
+        "diagonal"
+      ],
+      "visibility_policy": "right_side",
+      "phase_signal": "shoulder_extension",
+      "candidate_error_codes": [
+        "trunk_lean",
+        "bent_elbow",
+        "shoulder_elevation"
+      ],
+      "thresholds": null,
+      "id": "E13",
+      "class_index": 12,
+      "slug": "standing_shoulder_extension",
+      "name": "Standing Shoulder Extension",
+      "turkish_name": "Ayakta kolu geriye açma",
+      "category": "functional",
+      "required": true,
+      "counter_kind": "repetitions",
+      "profile_status": "design_not_calibrated",
+      "scope_version": "3.0",
+      "candidate_dataset_ids": [
+        "rehab26"
+      ],
+      "source_exercise_ids": {
+        "rehab26": "7"
+      },
+      "phase_sequence": [
+        "arm_neutral",
+        "arm_backward",
+        "arm_neutral"
+      ],
+      "initial_position": "standing_right_arm_down",
+      "trained_side": "right",
+      "ghost_asset": null,
+      "ghost_source": "existing_correct_dataset_sequence",
+      "visibility_threshold_candidate": 0.7,
+      "implementation_status": "not_started",
+      "test_status": "NOT_RUN",
+      "error_rules_status": "not_validated",
+      "counting_policy": "one_complete_cycle_per_side",
+      "required_frame_regions": [
+        "upper_body"
+      ],
+      "critical_measurement_joints": [
+        "right_ear",
+        "right_shoulder",
+        "right_elbow",
+        "right_wrist",
+        "right_hip",
+        "left_shoulder",
+        "left_hip"
+      ],
+      "source_class_labels": {},
+      "detailed_error_labels": {
+        "rehab26": [
+          "ERR_TORSO_FORWARD",
+          "ERR_ELEVATED_SHOULDER",
+          "ERR_TORSO_ROTATION",
+          "ERR_BENT_ARM",
+          "ERR_ARM_TO_SIDE"
+        ]
+      }
+    }
+  ]
+}

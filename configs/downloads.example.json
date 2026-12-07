@@ -1,0 +1,206 @@
+{
+  "scope_version": "3.0",
+  "files": [
+    {
+      "dataset_id": "rehab24",
+      "filename": "3d_markers.zip",
+      "size_bytes": 668016975,
+      "checksum": "md5:1c84d3729af71351f5ab44965c989713",
+      "url": "https://zenodo.org/api/records/13305826/files/3d_markers.zip/content",
+      "priority": "not_needed",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "2d_markers.zip",
+      "size_bytes": 1106241715,
+      "checksum": "md5:bbac9590be26025cd4a3d8e8bd0adc45",
+      "url": "https://zenodo.org/api/records/13305826/files/2d_markers.zip/content",
+      "priority": "not_needed",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "3d_joints.zip",
+      "size_bytes": 551298977,
+      "checksum": "md5:c75ae3fc13fcf16d7f4ca36b93849c74",
+      "url": "https://zenodo.org/api/records/13305826/files/3d_joints.zip/content",
+      "priority": "not_needed",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "videos.zip",
+      "size_bytes": 2651613914,
+      "checksum": "md5:ed183a245a1b171638e422f7a288e5a8",
+      "url": "https://zenodo.org/api/records/13305826/files/videos.zip/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "joints_names.txt",
+      "size_bytes": 395,
+      "checksum": "md5:3f04a37cce43086b1ea1fa49f1e4514f",
+      "url": "https://zenodo.org/api/records/13305826/files/joints_names.txt/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "marker_names.txt",
+      "size_bytes": 581,
+      "checksum": "md5:40d7171ee72d44f40dfe54f941f0e083",
+      "url": "https://zenodo.org/api/records/13305826/files/marker_names.txt/content",
+      "priority": "not_needed",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "Segmentation.csv",
+      "size_bytes": 53290,
+      "checksum": "md5:90b8fbd7445dd050bf27b17126c78fbe",
+      "url": "https://zenodo.org/api/records/13305826/files/Segmentation.csv/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "Segmentation.txt",
+      "size_bytes": 1729,
+      "checksum": "md5:5f2a5b886c6f794f03e1a8f642738c86",
+      "url": "https://zenodo.org/api/records/13305826/files/Segmentation.txt/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab24",
+      "filename": "2d_joints.zip",
+      "size_bytes": 693401748,
+      "checksum": "md5:dbfbc09d3f087482abc3f6c23bcf48bd",
+      "url": "https://zenodo.org/api/records/13305826/files/2d_joints.zip/content",
+      "priority": "not_needed",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab26",
+      "filename": "Error_types.csv",
+      "size_bytes": 934,
+      "checksum": "md5:2f89da48c2c26b4868a59deaa4fb3ed9",
+      "url": "https://zenodo.org/api/records/23018128/files/Error_types.csv/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab26",
+      "filename": "Segmentation.txt",
+      "size_bytes": 2019,
+      "checksum": "md5:502475f709390d96b599da65fa45ffd3",
+      "url": "https://zenodo.org/api/records/23018128/files/Segmentation.txt/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab26",
+      "filename": "videos.zip",
+      "size_bytes": 8433934055,
+      "checksum": "md5:f21dc596f4ef84e21060a43a65c2f30b",
+      "url": "https://zenodo.org/api/records/23018128/files/videos.zip/content",
+      "priority": "deferred",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab26",
+      "filename": "joint_names.txt",
+      "size_bytes": 511,
+      "checksum": "md5:2d6999cedf3775d3e9dded2e87b8d035",
+      "url": "https://zenodo.org/api/records/23018128/files/joint_names.txt/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab26",
+      "filename": "Segmentation.csv",
+      "size_bytes": 83334,
+      "checksum": "md5:3d1cf6b552f60ef03eb8f5db977c139f",
+      "url": "https://zenodo.org/api/records/23018128/files/Segmentation.csv/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "rehab26",
+      "filename": "jointSequences-mediapipe.zip",
+      "size_bytes": 686028292,
+      "checksum": "md5:303ba8e1c236ee52dac7c0b8ac23789f",
+      "url": "https://zenodo.org/api/records/23018128/files/jointSequences-mediapipe.zip/content",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "seven",
+      "filename": "Dataset Exercise Quality-wise.zip",
+      "size_bytes": 3113469788,
+      "checksum": "sha256:49ab2791bdbd2a830cad2f4956f6dadaa10b305c5ceece8918cc8adb6dd9b102",
+      "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/2499db21-0988-42a4-b068-0e79a8a3c51a/file_downloaded",
+      "priority": "duplicate_layout_do_not_download",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "seven",
+      "filename": "Dataset Exercise-wise.zip",
+      "size_bytes": 3113452092,
+      "checksum": "sha256:6d927246dbd2ed8a314b41201c94ebdcbd1b4abec0851d1ca39f82afda8a5eed",
+      "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/a31fa913-6f29-4c31-b1a6-414a718eebf4/file_downloaded",
+      "priority": "duplicate_layout_do_not_download",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "seven",
+      "filename": "Dataset Subject-wise.zip",
+      "size_bytes": 3113825556,
+      "checksum": "sha256:6f6bfda33f094ba13e8509b1cd9a5c1e479062fd0e7749f6b6713db7d588ef84",
+      "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/b878bcef-7bbe-4829-9f02-f4e9bb83ed55/file_downloaded",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "seven",
+      "filename": "README.md",
+      "size_bytes": 3157,
+      "checksum": "sha256:c40a179eaad8d18f4e440cf049a2a391f0f2dd027c5211b666c253998a1c9a40",
+      "url": "https://data.mendeley.com/public-files/datasets/kgbb3yn47p/files/3f440066-de1c-4cf7-aed8-6d76c4ea178e/file_downloaded",
+      "priority": "required",
+      "local_downloaded": false,
+      "local_path": null
+    },
+    {
+      "dataset_id": "sitting",
+      "filename": "classification_export_v2.zip",
+      "size_bytes": null,
+      "url": "https://universe.roboflow.com/dataset-sqm0h/sitting-posture-ezkda/dataset/2/download",
+      "priority": "account_export_if_available",
+      "export_format": "folder",
+      "local_downloaded": false,
+      "local_path": null,
+      "checksum": null
+    }
+  ]
+}

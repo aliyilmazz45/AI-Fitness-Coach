@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "mode": "POSTURE",
+  "count_repetitions": false,
+  "strategy": "pose_geometry_baseline; optional local trained classifier after export audit",
+  "dataset_id": "sitting",
+  "source_labels": {
+    "goodposture": "suitable",
+    "forwardbadposture": "forward_lean",
+    "backwardbadposture": "backward_lean"
+  },
+  "untrained_runtime_states": [
+    "no_person",
+    "unmeasurable"
+  ],
+  "time_buckets": [
+    "suitable",
+    "unsuitable",
+    "unmeasurable",
+    "paused"
+  ],
+  "required_landmarks": [
+    "left_ear",
+    "right_ear",
+    "left_shoulder",
+    "right_shoulder",
+    "left_hip",
+    "right_hip"
+  ],
+  "partial_torso_policy": "head/shoulder-only feedback; no full torso lean verdict without visible torso",
+  "temporal_filter": "causal EMA + sustained duration + cooldown",
+  "alert_after_s_candidate": 5,
+  "cooldown_s_candidate": 15,
+  "record_training_data": false,
+  "geometry_rules_calibrated": false,
+  "trained_classifier_available": false,
+  "label_quality_policy": "quarantine unlabeled or multiple target labels; preserve raw files",
+  "single_label_candidate_count": 1580,
+  "quarantined_image_count": 15
+}

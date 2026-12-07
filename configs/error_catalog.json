@@ -1,0 +1,156 @@
+{
+  "scope_version": "3.0",
+  "entries": [
+    {
+      "exercise_id": "E01",
+      "source_id": "rehab26",
+      "source_exercise_id": "6",
+      "code": "ERR_KNEES_INSIDE",
+      "description": "ankle or knee moves inside",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E01",
+      "source_id": "rehab26",
+      "source_exercise_id": "6",
+      "code": "ERR_TORSO_TO_SIDE",
+      "description": "Torso tilted to side",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E01",
+      "source_id": "rehab26",
+      "source_exercise_id": "6",
+      "code": "ERR_SHALLOW_SQUAT",
+      "description": "too shallow squat",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E01",
+      "source_id": "rehab26",
+      "source_exercise_id": "6",
+      "code": "ERR_KNEES_FORWARD",
+      "description": "knees in front of toes",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E01",
+      "source_id": "rehab26",
+      "source_exercise_id": "6",
+      "code": "ERR_LIFTED_HEELS",
+      "description": "lifted heels",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E10",
+      "source_id": "rehab26",
+      "source_exercise_id": "1",
+      "code": "ERR_ARM_FORWARD",
+      "description": "moving arm not in line with the body",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E10",
+      "source_id": "rehab26",
+      "source_exercise_id": "1",
+      "code": "ERR_ELEVATED_SHOULDER",
+      "description": "elevation of exercising shoulder",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E10",
+      "source_id": "rehab26",
+      "source_exercise_id": "1",
+      "code": "ERR_HEAD_TO_SIDE",
+      "description": "Head tilted to side",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E10",
+      "source_id": "rehab26",
+      "source_exercise_id": "1",
+      "code": "ERR_LOW_ABDUCTION",
+      "description": "insufficient arm abduction",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E10",
+      "source_id": "rehab26",
+      "source_exercise_id": "1",
+      "code": "ERR_BENT_ARM",
+      "description": "arm not straight but bending in the elbow",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E13",
+      "source_id": "rehab26",
+      "source_exercise_id": "7",
+      "code": "ERR_TORSO_FORWARD",
+      "description": "Torso bent forward",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E13",
+      "source_id": "rehab26",
+      "source_exercise_id": "7",
+      "code": "ERR_ELEVATED_SHOULDER",
+      "description": "elevation of exercising shoulder",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E13",
+      "source_id": "rehab26",
+      "source_exercise_id": "7",
+      "code": "ERR_TORSO_ROTATION",
+      "description": "Torso rotation",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E13",
+      "source_id": "rehab26",
+      "source_exercise_id": "7",
+      "code": "ERR_BENT_ARM",
+      "description": "arm not straight but bending in the elbow",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    },
+    {
+      "exercise_id": "E13",
+      "source_id": "rehab26",
+      "source_exercise_id": "7",
+      "code": "ERR_ARM_TO_SIDE",
+      "description": "Arm moves to the side",
+      "label_unit": "repetition",
+      "method": "dataset_supervised_candidate_not_yet_trained",
+      "measurement_rule_validated": false
+    }
+  ],
+  "policy": "Source labels are not universal biomechanical verdicts. Geometric rules must be identified separately."
+}

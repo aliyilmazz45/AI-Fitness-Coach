@@ -1,0 +1,36 @@
+{
+  "status": "pilot_candidates",
+  "pose_model": "pose_landmarker_full",
+  "fallback_pose_model": "pose_landmarker_lite",
+  "num_poses": 1,
+  "ready_stability_s": 1.5,
+  "countdown_s": 3,
+  "target_resample_hz": 20,
+  "window_samples": 40,
+  "display_mirror": true,
+  "model_input_mirror": false,
+  "frame_queue_capacity": 1,
+  "record_video_by_default": false,
+  "random_seed": 42,
+  "split_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "scope_version": "3.0",
+  "class_schema_version": 3,
+  "num_exercise_classes": 13,
+  "training_data_collection_allowed": false,
+  "local_camera_test_allowed": true,
+  "exercise_visual_flow": {
+    "implementation_status": "planned_not_integrated",
+    "setup_reference": "ghost_overlay",
+    "ghost_hide_after": "framing_stable_and_ready_countdown_completed",
+    "analysis_display": "live_user_skeleton",
+    "live_skeleton_visible_throughout_analysis": true,
+    "ghost_visible_during_analysis": false,
+    "framing_loss": "keep_visible_reliable_joints_and_show_framing_warning_pause_form_and_counter",
+    "form_feedback": "text_and_localized_joint_highlight_only_when_error_location_is_supported",
+    "missing_joint_policy": "unmeasurable_not_incorrect_no_invented_joint_position"
+  }
+}

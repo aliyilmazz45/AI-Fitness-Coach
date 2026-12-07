@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "scope_version": "3.0",
+  "policy": "free_direct_open_sources_only; free account permitted",
+  "datasets": [
+    {
+      "id": "seven",
+      "name": "Seven Fitness Exercises V3",
+      "url": "https://data.mendeley.com/datasets/kgbb3yn47p/3",
+      "doi": "10.17632/kgbb3yn47p.3",
+      "license": "CC BY 4.0",
+      "access": "Public files API returned 200 anonymously; no researcher permission",
+      "approved_for_plan": true,
+      "label_unit": "video",
+      "form_encoding": {
+        "good": "correct",
+        "bad": "incorrect"
+      },
+      "rep_boundaries": "no temporal annotation files in the selected 1042-MP4 archive",
+      "error_labels": "no detailed error annotation files in selected archive",
+      "pose": "extract common MediaPipe pose from RGB",
+      "reported_subjects": 26,
+      "local_archive_audited": true,
+      "archive_validation_scope": "checksum/ZIP extraction/file inventory; full video decoding and person split audit pending",
+      "local_video_count": 1042,
+      "local_subject_count": 26
+    },
+    {
+      "id": "rehab24",
+      "name": "REHAB24-6",
+      "url": "https://zenodo.org/records/13305826",
+      "doi": "10.5281/zenodo.13305826",
+      "license": "CC BY-NC 4.0; academic/non-commercial research",
+      "access": "Zenodo API and small metadata downloads returned 200 anonymously",
+      "approved_for_plan": true,
+      "label_unit": "repetition",
+      "form_encoding": {
+        "1": "correct",
+        "0": "incorrect"
+      },
+      "rep_boundaries": "first_frame/last_frame at 30 FPS; metadata inspected",
+      "error_labels": "not provided as per-fault taxonomy in inspected annotations",
+      "pose": "extract MediaPipe 33 joints from RGB; do not combine sensor 26-joint coordinates",
+      "reported_subjects": 10,
+      "local_archive_audited": true,
+      "archive_validation_scope": "checksum/ZIP extraction/file inventory; full video decoding and person split audit pending",
+      "local_video_count": 130
+    },
+    {
+      "id": "rehab26",
+      "name": "REHAB26-ViewAngles",
+      "url": "https://zenodo.org/records/23018128",
+      "doi": "10.5281/zenodo.23018128",
+      "license": "CC BY-NC 4.0; academic/non-commercial research",
+      "access": "Zenodo API and small metadata downloads returned 200 anonymously",
+      "approved_for_plan": true,
+      "label_unit": "repetition",
+      "form_encoding": {
+        "1": "correct",
+        "5": "incorrect"
+      },
+      "rep_boundaries": "0-based inclusive first_frame/last_frame; synchronized cameras",
+      "error_labels": "Error_types.csv + intended/additional errors; inspected",
+      "pose": "provided MediaPipe v0.10.20 Full, T×33×4; 2D pixel xy and world 3D separate",
+      "reported_subjects": 5,
+      "local_archive_audited": true,
+      "archive_validation_scope": "checksum/ZIP extraction/file inventory; full video decoding and person split audit pending",
+      "local_npy_count": 90,
+      "invalid_shape_arrays": 0
+    },
+    {
+      "id": "sitting",
+      "name": "Sitting Posture Classification V2",
+      "url": "https://universe.roboflow.com/dataset-sqm0h/sitting-posture-ezkda/dataset/2",
+      "doi": null,
+      "license": "CC BY 4.0 shown on project",
+      "access": "Authenticated free-account folder export downloaded through official Roboflow endpoint",
+      "approved_for_plan": true,
+      "label_unit": "image",
+      "form_encoding": {
+        "goodposture": "suitable",
+        "forwardbadposture": "forward_lean",
+        "backwardbadposture": "backward_lean"
+      },
+      "rep_boundaries": "not applicable",
+      "error_labels": "three posture classes only",
+      "pose": "extract local pose if visible; local image classifier optional; no hosted API dependency",
+      "reported_subjects": null,
+      "local_archive_audited": true,
+      "archive_validation_scope": "checksum/ZIP extraction/file inventory; full video decoding and person split audit pending",
+      "local_image_count": 1595,
+      "single_label_candidates": 1580,
+      "quarantined_images": 15,
+      "local_subject_count": null
+    }
+  ]
+}

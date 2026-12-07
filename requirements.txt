@@ -1,0 +1,14 @@
+# Camera/pose/UI dependencies; use requirements-runtime-lock.txt after G2 verification.
+-r requirements-runtime.txt
+# Training/offline dependencies remain candidates until their own pilot.
+numpy
+torch
+pandas
+scikit-learn
+matplotlib
+pyarrow
+psutil
+requests
+pillow
+# Install exactly one cv2 provider; do not add opencv-python alongside contrib.
+# CUDA-enabled torch requires the official platform-specific installation command.

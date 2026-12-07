@@ -1,0 +1,4 @@
+# G2 camera/pose/UI only; training dependencies are installed separately.
+mediapipe
+opencv-contrib-python
+PySide6
