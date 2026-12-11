@@ -1,0 +1,20 @@
+{
+  "schema": "source_form_diagnostics_v1",
+  "source_index": "results/temporal_bag_training/20261208T042507_c94ac650/index.json",
+  "geometry_summary": "results/geometry_form/20261209T154429_40217f7a/summary.json",
+  "parent_predictions": "results/form_probe/20261209T152402_6d6af17e/predictions.csv",
+  "source_manifest": "results/g4_data_audit/seven_candidates.csv",
+  "minimum_paired_examples": 8,
+  "minimum_direction_consistency": 0.75,
+  "minimum_absolute_robust_effect": 0.5,
+  "visual_review_cells": [["E01","side"],["E03","front"],["E03","side"],["E04","front"],["E06","front"],["E06","side"]],
+  "visual_sample_fractions": [0.25, 0.5, 0.75],
+  "constraints": [
+    "New coordinate reads and visual examples are TRAIN only",
+    "Validation is stratification of frozen existing predictions/metadata, not new inference or selection",
+    "Correct/incorrect pairs share source subject ID, movement and named view; no synchronized-repetition or human-identity claim",
+    "Paired feature effects are descriptive TRAIN statistics, not accuracy or causal error labels",
+    "Fixed source examples are observations, not relabeling, new data collection or anatomical validation",
+    "No model fitting, threshold tuning, runtime activation or final-test access"
+  ]
+}

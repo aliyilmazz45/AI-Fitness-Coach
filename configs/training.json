@@ -1,0 +1,43 @@
+{
+  "schema": "temporal_training_v1",
+  "num_exercise_classes": 13,
+  "class_schema_version": 3,
+  "feature_schema": "world_torso_v1",
+  "feature_dim": 314,
+  "target_hz": 20.0,
+  "window_frames": 40,
+  "stride_frames": 20,
+  "minimum_normalized_fraction": 0.8,
+  "minimum_mean_joint_fraction": 0.45,
+  "seed": 42,
+  "architectures": ["gru", "cnn"],
+  "projection_dim": 48,
+  "hidden_dim": 48,
+  "dropout": 0.25,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "max_epochs": 16,
+  "early_stopping_patience": 4,
+  "minimum_selection_improvement": 0.001,
+  "form_loss_weight": 0.5,
+  "selection_metric": "all_reference_views_recognition_macro_f1_plus_0.3_all_reference_views_manual_form_macro_f1",
+  "max_standardized_value": 8.0,
+  "cpu_threads": 2,
+  "protocols": {
+    "rehab26_pilot": {
+      "status": "source_local_pilot_not_full_13_acceptance",
+      "source_id": "rehab26",
+      "exercise_ids": ["E01", "E10", "E13"],
+      "person_independence_scope": "within_rehab26_source_ids_only",
+      "test_arrays_may_be_opened": false,
+      "runtime_activation_allowed": false
+    },
+    "full_13": {
+      "status": "requires_approved_split_and_complete_cache",
+      "exercise_ids": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13"],
+      "test_arrays_may_be_opened": false,
+      "runtime_activation_allowed": false
+    }
+  }
+}

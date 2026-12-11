@@ -1,0 +1,30 @@
+{
+  "schema": "geometry_video_form_protocol_v1",
+  "parent_index": "results/temporal_bag_training/20261208T042507_c94ac650/index.json",
+  "parent_index_sha256": "d78567e90fe52890a240fd6d7bd4803dd2d046b55cb258aa075586fa78312b16",
+  "seed": 42,
+  "group_folds": 5,
+  "regularization_c": 1.0,
+  "max_iter": 1000,
+  "minimum_core_fraction": 0.6,
+  "minimum_channel_fraction": 0.2,
+  "minimum_channel_frames": 10,
+  "minimum_phase_span_deg": 5.0,
+  "correct_threshold_candidates": [0.6, 0.7, 0.8, 0.9, 0.95, 0.99],
+  "incorrect_threshold_candidates": [0.4, 0.3, 0.2, 0.1, 0.05, 0.01],
+  "minimum_correct_precision": 0.9,
+  "maximum_false_correct_rate": 0.1,
+  "minimum_incorrect_precision": 0.8,
+  "minimum_decisions_per_label": 5,
+  "source_domain": "current_rgb_full_world",
+  "runtime_activation_allowed": false,
+  "constraints": [
+    "Each video has one form target; phase quantiles are observations, not repetition/frame ground truth",
+    "Geometry and core visibility are masked; missing points never become invented positions or incorrect form",
+    "Fixed per-exercise logistic diagnostic with train-only imputation/scaling; no parameter grid search",
+    "Abstention thresholds use grouped out-of-fold predictions from TRAIN only; validation evaluated once",
+    "Natural angle ranges from correct TRAIN videos are descriptive; being inside them does not certify correct form",
+    "Separate geometry baseline after pretrained pose, not a newly trained deep learning encoder",
+    "No final-test coordinates, new camera data or runtime activation"
+  ]
+}

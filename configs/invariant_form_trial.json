@@ -1,0 +1,42 @@
+{
+  "schema": "train_grouped_invariant_form_protocol_v1",
+  "source_index": "results/rehab24_core_training/20261209T175118_a0799e64/index.json",
+  "source_index_sha256": "e05b727bc8bc1ee01398cca048fcae93c0878c4bee767a91696397375542908d",
+  "variants": ["raw_form_cnn", "invariant_form_cnn"],
+  "folds": "leave_one_train_source_subject_out",
+  "seed": 42,
+  "epochs": 12,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "projection_dim": 48,
+  "hidden_dim": 48,
+  "dropout": 0.25,
+  "max_train_windows_per_bag": 8,
+  "cpu_threads": 2,
+  "feature_schema": "invariant_form_v1",
+  "num_geometry_channels": 22,
+  "geometry_feature_dim": 88,
+  "reset_window_initial_derivative": true,
+  "maximum_standardized_value": 8.0,
+  "selection": {
+    "minimum_pooled_macro_f1_gain": 0.02,
+    "minimum_equal_subject_macro_f1_gain": 0.02,
+    "false_correct_must_not_increase": true,
+    "E08_E09_macro_f1_must_not_decrease": true
+  },
+  "checkpoint_epoch": "fixed_final_epoch_no_heldout_selection",
+  "output_unit": "conditional_repetition_core_view_manual_exercise",
+  "validation_arrays_allowed": false,
+  "test_arrays_allowed": false,
+  "runtime_activation_allowed": false,
+  "constraints": [
+    "Only the original seven TRAIN source subject groups; all recording/camera views stay together",
+    "No external validation/test inference or tuning; OOF is internal development evidence",
+    "Each fold fits its scaler and label weights only on its six training source groups",
+    "One form loss per core-view bag; missing windows stay unknown in all heldout denominators",
+    "Known manual exercise conditions both arms; no source-side/orientation/correctness input features",
+    "Same architecture except input dimension; no claim of equal parameter counts",
+    "Invariant angles/distances remove ideal rigid rotation/translation/scale, not pose-estimation viewpoint errors"
+  ]
+}

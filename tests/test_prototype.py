@@ -13,6 +13,8 @@ import numpy as np
 from PySide6.QtWidgets import QApplication, QCheckBox, QComboBox
 from ai_fitness_coach.pose.landmarker import PoseEstimator
 from ai_fitness_coach.ui.window import CoachWindow
+from ai_fitness_coach.capture.worker import CaptureWorker
+from ai_fitness_coach.features.world import WorldFeatureEncoder, load_config
 
 
 class PrototypeTests(unittest.TestCase):
@@ -89,6 +91,35 @@ class PrototypeTests(unittest.TestCase):
             self.assertFalse(window.stop_button.isEnabled())
         finally:
             window.close()
+
+    def test_worker_uses_shared_feature_transform_without_changing_world_pose(self):
+        worker = CaptureWorker(str(self.video), self.model)
+        packet = None
+        worker.start()
+        try:
+            end = monotonic() + 20
+            while monotonic() < end:
+                self.app.processEvents()
+                packet = worker.take_latest()
+                if packet is not None and packet.world_landmarks is not None:
+                    break
+                sleep(0.01)
+            self.assertIsNotNone(packet)
+            self.assertIsNotNone(packet.world_landmarks)
+            self.assertIsNotNone(packet.source_timestamp_s)
+            self.assertTrue(np.isfinite(packet.source_timestamp_s))
+            self.assertGreaterEqual(packet.source_timestamp_s,0)
+            config = load_config()
+            expected = WorldFeatureEncoder(visibility=config['visibility'], max_gap_s=config['max_gap_s']).encode(
+                packet.world_landmarks, 0, coordinate_space='world_xyz')
+            # Temporal velocities depend on preceding frames; spatial blocks and
+            # angles/masks must be identical for the exact same raw world pose.
+            np.testing.assert_array_equal(packet.features.vector[:165], expected.vector[:165])
+            np.testing.assert_array_equal(packet.features.vector[297:], expected.vector[297:])
+            self.assertTrue(np.isfinite(packet.features.vector).all())
+        finally:
+            worker.requestInterruption()
+            self.assertTrue(worker.wait(20000))
 
 
 if __name__ == "__main__":

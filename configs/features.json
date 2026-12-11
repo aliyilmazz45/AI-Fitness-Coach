@@ -1,0 +1,23 @@
+{
+  "schema": "world_torso_v1",
+  "status": "pilot_not_training_approved",
+  "coordinate_space": "world_xyz",
+  "visibility": 0.7,
+  "max_gap_s": 0.2,
+  "target_hz": 20.0,
+  "max_resample_age_s": 0.1,
+  "feature_dim": 314,
+  "normalization": "mid_hips_center_mean_visible_shoulder_hip_scale",
+  "rotation_alignment": false,
+  "input_mirror": false,
+  "layout": [
+    ["normalized_xyz", 99],
+    ["visibility", 33],
+    ["joint_mask", 33],
+    ["velocity_per_second", 99],
+    ["velocity_mask", 33],
+    ["angles_divided_by_pi", 8],
+    ["angle_mask", 8],
+    ["normalization_valid", 1]
+  ]
+}

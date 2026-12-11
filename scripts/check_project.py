@@ -5,6 +5,15 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 NAMES=['Bodyweight Squat','Push-up','Alternating Dumbbell Biceps Curl','Dumbbell Shoulder Press','Bent-over Dumbbell Row','Overhead Triceps Extension','Dumbbell Side Bend','Incline Push-up','Stationary Lunge','Standing Arm Abduction','Standing Leg Abduction','Arm V-W','Standing Shoulder Extension']
 def load(path):return json.loads((ROOT/path).read_text(encoding='utf-8'))
+def file_checksum(path,algorithm):
+    digest=hashlib.new(algorithm);size=0
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda:stream.read(2**20),b''):
+            size+=len(block);digest.update(block)
+    return size,digest.hexdigest()
+def has_obsolete_scope(text):
+    # A measured 20/20 repetition count is not a twenty-exercise scope claim.
+    return bool(re.search(r'20\s+(?:hareket|egzersiz|sınıf)|20/20(?=\s*(?:hareket|egzersiz|sınıf|kabul))|\bH20\b|\bplank\b',text,re.I))
 def validate():
     checks=[]
     def check(name,ok,detail=''):checks.append(dict(name=name,passed=bool(ok),detail=detail))
@@ -41,7 +50,7 @@ def validate():
             if '://' in target or target.startswith('#'):continue
             target=target.split('#')[0]
             if target and not (path.parent/target).exists():broken.append(str(path.relative_to(ROOT))+' -> '+target)
-        if path.name not in history and path.parent.name!='references' and re.search(r'20\s+(?:hareket|egzersiz|sınıf)|20/20|\bH20\b|\bplank\b',txt,re.I):stale.append(str(path.relative_to(ROOT)))
+        if path.name not in history and path.parent.name!='references' and has_obsolete_scope(txt):stale.append(str(path.relative_to(ROOT)))
     check('living_links',not broken,'; '.join(broken));check('no_obsolete_active_scope',not stale,'; '.join(stale))
     original=load('docs/source_inventory.json')['files']
     check('reference_bytes_preserved',all(hashlib.sha256((ROOT/e['path']).read_bytes()).hexdigest()==e['sha256'] for e in original if e['path'].startswith('references/')))
@@ -54,8 +63,9 @@ def validate():
     valid=True
     for d in chosen:
         if d['local_downloaded']:
-            raw=(ROOT/d['local_path']).read_bytes(); algo,digest=d['checksum'].split(':',1)
-            valid &= len(raw)==d['size_bytes'] and hashlib.new(algo,raw).hexdigest()==digest
+            algo,digest=d['checksum'].split(':',1)
+            actual_size,actual_digest=file_checksum(ROOT/d['local_path'],algo)
+            valid &= actual_size==d['size_bytes'] and actual_digest==digest
     check('local_metadata_sizes_hashes',valid)
     git=shutil.which('git')
     if git:

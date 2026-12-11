@@ -22,8 +22,14 @@
   "num_exercise_classes": 13,
   "training_data_collection_allowed": false,
   "local_camera_test_allowed": true,
+  "form_feedback": {
+    "status": "integration_candidate_no_accepted_live_provider",
+    "stability_s": 0.15,
+    "max_gap_s": 0.35,
+    "minimum_confidence": 0.7
+  },
   "exercise_visual_flow": {
-    "implementation_status": "planned_not_integrated",
+    "implementation_status": "manual_visibility_and_static_ghost_integrated_models_pending",
     "setup_reference": "ghost_overlay",
     "ghost_hide_after": "framing_stable_and_ready_countdown_completed",
     "analysis_display": "live_user_skeleton",
@@ -31,6 +37,8 @@
     "ghost_visible_during_analysis": false,
     "framing_loss": "keep_visible_reliable_joints_and_show_framing_warning_pause_form_and_counter",
     "form_feedback": "text_and_localized_joint_highlight_only_when_error_location_is_supported",
-    "missing_joint_policy": "unmeasurable_not_incorrect_no_invented_joint_position"
+    "missing_joint_policy": "unmeasurable_not_incorrect_no_invented_joint_position",
+    "camera_angle_validation": "recommendation_text_only_not_certified",
+    "reference_validation": "source_correct_static_provisional_train_not_validated_start_pose"
   }
 }

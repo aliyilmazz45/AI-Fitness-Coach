@@ -1,0 +1,17 @@
+{
+  "schema": "rehab24_core_protocol_v1",
+  "parent_index": "results/temporal_bag_training/20261208T041647_2b2290a1/index.json",
+  "source_id": "rehab24",
+  "supported_exercise_ids": ["E01", "E08", "E09", "E10", "E11", "E12"],
+  "hypotheses": ["zero_inclusive", "one_inclusive", "zero_half_open", "one_half_open"],
+  "require_all_hypotheses_in_bounds": true,
+  "use_intersection_only": true,
+  "require_velocity_predecessor_in_core": true,
+  "window_frames": 40,
+  "stride_frames": 20,
+  "target_hz": 20.0,
+  "runtime_activation_allowed": false,
+  "exact_repetition_boundaries_verified": false,
+  "global_identity_verified": false,
+  "training_authorized_by_this_index": false
+}

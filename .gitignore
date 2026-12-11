@@ -21,6 +21,8 @@
 /docs/*
 !/docs/DEVELOPMENT.md
 !/docs/DATA_SOURCES.md
+!/docs/PUBLIC_STATUS.md
+!/docs/USER_GUIDE.md
 /data/*
 !/data/README.md
 /models/*

@@ -1,0 +1,256 @@
+{
+  "schema": "cycle_counter_profiles_v1",
+  "scope_version": "3.0",
+  "status": "engine_implemented_live_calibration_pending",
+  "engine_candidate_settings": {
+    "phase_hold_s": 0.12,
+    "min_cycle_s": 0.6,
+    "max_cycle_s": 12.0,
+    "max_gap_s": 0.35,
+    "min_partial_s": 0.2,
+    "min_partial_excursion": 0.15,
+    "min_signal_confidence": 0.7,
+    "min_form_confidence": 0.7,
+    "correct_form_coverage": 0.9,
+    "incorrect_hold_s": 0.15
+  },
+  "profiles": {
+    "E01": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "knee_angle",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E02": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "elbow_angle",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E03": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "elbow_angle_per_arm",
+      "routing": "independent_sides",
+      "channels": [
+        "left",
+        "right"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle_per_side",
+      "form_without_model": "unknown",
+      "policy_note": "One complete cycle per arm; a left/right pair is two arm repetitions. No compulsory alternation gate.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E04": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "elbow_angle_and_wrist_height",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E05": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "elbow_angle",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E06": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "elbow_angle",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E07": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "trunk_lateral_angle",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E08": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "elbow_angle",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E09": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "knee_angle_in_fixed_split_stance",
+      "routing": "single_active_side",
+      "channels": [
+        "left",
+        "right"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle_per_side",
+      "form_without_model": "unknown",
+      "policy_note": "One cycle for the active/front leg only; never feed both knee signals as two repetitions.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E10": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "shoulder_abduction",
+      "routing": "single_active_side",
+      "channels": [
+        "right"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle_per_side",
+      "form_without_model": "unknown",
+      "policy_note": "Only the source-supported right arm is counted.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E11": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "hip_abduction",
+      "routing": "single_active_side",
+      "channels": [
+        "left",
+        "right"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle_per_side",
+      "form_without_model": "unknown",
+      "policy_note": "One active leg per cycle; missing/ambiguous side pauses counting.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E12": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "elbow_angle_and_arm_height",
+      "routing": "single_cycle",
+      "channels": [
+        "motion"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle",
+      "form_without_model": "unknown",
+      "policy_note": "One composite movement cycle; bilateral adapters must verify both sides when required.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    },
+    "E13": {
+      "enabled": false,
+      "calibration_status": "not_calibrated",
+      "signal_adapter_validated": false,
+      "phase_signal": "shoulder_extension",
+      "routing": "single_active_side",
+      "channels": [
+        "right"
+      ],
+      "thresholds": null,
+      "source_counting_policy": "one_complete_cycle_per_side",
+      "form_without_model": "unknown",
+      "policy_note": "Only the source-supported right arm is counted.",
+      "engine_overrides": {},
+      "signal_unit": null,
+      "raw_component_schema": "pose_motion_components_v1",
+      "raw_component_status": "implemented_pilot_not_counter_calibration"
+    }
+  }
+}

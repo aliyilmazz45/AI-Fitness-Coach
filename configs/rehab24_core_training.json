@@ -1,0 +1,16 @@
+{
+  "schema": "rehab24_core_training_protocol_v1",
+  "index_path": "results/rehab24_repetition_cores/20261209T174310_78ad70cf/index.json",
+  "index_sha256": "e05b727bc8bc1ee01398cca048fcae93c0878c4bee767a91696397375542908d",
+  "verification_path": "results/rehab24_repetition_cores/20261209T174310_78ad70cf/verification.json",
+  "conditional_core_research_training_allowed": true,
+  "output_unit": "conditional_repetition_core_view",
+  "architectures": ["gru", "cnn"],
+  "inherit_frozen_training_settings": true,
+  "selection_metric": "recognition_macro_f1_plus_0.3_all_reference_manual_form_macro_f1",
+  "source_extra_person_flags": "retain_all_and_report_separately",
+  "empty_validation_references": "unknown_in_full_denominator",
+  "runtime_activation_allowed": false,
+  "final_test_evaluation_allowed": false,
+  "exact_repetition_boundaries_verified": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "paired_pose_domain_pilot_v1",
+  "legacy_index": "results/temporal_bag_preparation/rehab26_bag_pilot/runs/20261208T033152_4ae35000.json",
+  "rgb_feature_inventory": "results/temporal_rgb_features/latest.json",
+  "source_roles": "results/g6_group_review/source_local_proposals.csv",
+  "model_path": "models/pose_landmarker_full.task",
+  "visibility": 0.7,
+  "sample_frames": 79,
+  "control_exercise_id": "E10",
+  "target_exercise_id": "E13",
+  "source_selection": "first_lexical_TRAIN_source_record_then_first_source_annotation",
+  "warmup": "decode_sequentially_from_native_frame_zero",
+  "rgb_archive": "data/raw/rehab26/archives/videos.zip",
+  "rgb_archive_md5": "f21dc596f4ef84e21060a43a65c2f30b",
+  "reference_coordinate_space": "world_xyz",
+  "current_coordinate_space": "world_xyz",
+  "automatic_domain_approval_allowed": false,
+  "training_allowed": false,
+  "runtime_activation_allowed": false,
+  "constraints": [
+    "Only original TRAIN sources; no test/validation coordinates, new camera data or model fit",
+    "Identical native frame IDs and full tracking warmup are required",
+    "Compare both visibility and common-observed coordinate/angle error; missing overlap is not zero error",
+    "Use unchanged world_torso_v1 normalization; no rotation alignment, interpolation or anatomical correction",
+    "Same-pipeline control is methodology evidence, never REHAB26 legacy/current domain acceptance",
+    "Paired E13 execution requires verified official RGB archive/member, not an arbitrary matching filename"
+  ]
+}

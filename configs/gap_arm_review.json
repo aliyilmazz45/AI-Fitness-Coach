@@ -1,0 +1,9 @@
+{
+  "schema": "short_gap_arm_review_v1",
+  "status": "research_only_not_runtime",
+  "missing_grace_candidates_s": [0.0, 0.1, 0.15],
+  "visibility_unchanged": 0.7,
+  "interpolation": false,
+  "events_during_missing": false,
+  "explicit_framing_loss_always_resets": true
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "observed_form_bag_protocol_v1",
+  "parent_summary": "results/temporal_bag_training/20261208T042507_c94ac650/summary.json",
+  "architecture": "gru",
+  "variants": ["control_all_windows", "observed_form_windows"],
+  "minimum_same_chain_fraction": 0.8,
+  "observation_exercise_ids": ["E01","E02","E03","E04","E05","E06","E07"],
+  "selection_metric": "recognition_macro_f1_plus_0.3_all_reference_form_macro_f1",
+  "runtime_activation_allowed": false,
+  "constraints": [
+    "Same frozen parent index, features, seed, architecture, optimizer, weights, video batches and sampled windows in both arms",
+    "Recognition uses all existing windows in both arms; form pooling/loss uses observation masks only in the treatment",
+    "One video label/loss; original labels are unchanged and no frame/repetition error labels are invented",
+    "TRAIN max-eight sample unchanged; a sampled bag with no eligible form window contributes no form loss",
+    "Validation uses all windows and retains every reference; absent form evidence predicts unknown",
+    "Automatic form selects observation profile from predicted exercise, not the reference exercise",
+    "Training scaler fits unique TRAIN recordings only; weights and other settings match parent",
+    "Observation does not prove that a video-level error lies inside the observed subset",
+    "No threshold grid, final-test access, new camera data or live activation"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "group_split_review_v1",
+  "seed": 42,
+  "target_group_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "output_status": "diagnostic_proposal_not_training",
+  "all_13_exercises_required": true,
+  "seven": "conservative_subject_content_groups",
+  "rehab24": "source_person_id_with_all_recordings_and_views",
+  "rehab26": "source_person_with_all_recordings_views_and_repetitions",
+  "sitting": "connected_filename_family_pixel_duplicate_and_near_candidate_groups",
+  "sitting_near_candidates_are_verified_duplicates": false,
+  "sitting_groups_are_verified_people": false,
+  "rehab24_rehab26_identity_overlap": "unresolved_block_combined_person_independent_approval",
+  "final_split_requires_quality_acceptance": true,
+  "fit_scaler_after_approved_split_only": true,
+  "coverage_search": "Up to 256 deterministic metadata-only seed proposals, keep all person/component members together, report missing classes if impossible"
+}

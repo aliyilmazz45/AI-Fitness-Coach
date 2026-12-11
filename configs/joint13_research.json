@@ -1,0 +1,30 @@
+{
+  "schema": "joint13_train_only_research_protocol_v1",
+  "source_indices": {
+    "seven": "results/temporal_bag_training/20261208T042507_c94ac650/index.json",
+    "rehab24": "results/temporal_bag_training/20261208T041647_2b2290a1/index.json",
+    "rehab26": "results/temporal_bag_preparation/rehab26_bag_pilot/runs/20261208T033152_4ae35000.json"
+  },
+  "source_domains": {
+    "seven": "current_rgb_full_world",
+    "rehab24": "current_rgb_full_world",
+    "rehab26": "rehab26_legacy_estimated_world"
+  },
+  "training_partition": "train",
+  "architecture": "gru",
+  "epochs": 12,
+  "seed": 42,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "max_train_windows_per_bag": 8,
+  "cpu_threads": 2,
+  "supervision": "one_recognition_target_per_source_recording",
+  "form_training_allowed": false,
+  "validation_evaluation_allowed": false,
+  "test_evaluation_allowed": false,
+  "person_independence_verified": false,
+  "domain_equivalence_verified": false,
+  "runtime_activation_allowed": false,
+  "selection": "fixed_final_epoch_no_heldout_selection"
+}

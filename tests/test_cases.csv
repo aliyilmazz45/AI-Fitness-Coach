@@ -1,155 +1,310 @@
-case_id,exercise_id,exercise,scenario,expected,status,clip_path,observed,evidence_path
-E01_manual,E01,Bodyweight Squat,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E01_automatic,E01,Bodyweight Squat,automatic,correct class or explicit unknown,NOT_RUN,,,
-E01_correct_form,E01,Bodyweight Squat,correct_form,human/source labeled correct,NOT_RUN,,,
-E01_incorrect_form,E01,Bodyweight Squat,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E01_counter,E01,Bodyweight Squat,counter,full cycle counted; partial separate,NOT_RUN,,,
-E01_side_policy,E01,Bodyweight Squat,side_policy,one_complete_cycle,NOT_RUN,,,
-E01_tracking_loss,E01,Bodyweight Squat,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E01_recovery,E01,Bodyweight Squat,recovery,stable resume without false count,NOT_RUN,,,
-E01_ghost_position,E01,Bodyweight Squat,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E01_camera_angle,E01,Bodyweight Squat,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E01_summary,E01,Bodyweight Squat,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E02_manual,E02,Push-up,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E02_automatic,E02,Push-up,automatic,correct class or explicit unknown,NOT_RUN,,,
-E02_correct_form,E02,Push-up,correct_form,human/source labeled correct,NOT_RUN,,,
-E02_incorrect_form,E02,Push-up,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E02_counter,E02,Push-up,counter,full cycle counted; partial separate,NOT_RUN,,,
-E02_side_policy,E02,Push-up,side_policy,one_complete_cycle,NOT_RUN,,,
-E02_tracking_loss,E02,Push-up,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E02_recovery,E02,Push-up,recovery,stable resume without false count,NOT_RUN,,,
-E02_ghost_position,E02,Push-up,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E02_camera_angle,E02,Push-up,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E02_summary,E02,Push-up,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E03_manual,E03,Alternating Dumbbell Biceps Curl,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E03_automatic,E03,Alternating Dumbbell Biceps Curl,automatic,correct class or explicit unknown,NOT_RUN,,,
-E03_correct_form,E03,Alternating Dumbbell Biceps Curl,correct_form,human/source labeled correct,NOT_RUN,,,
-E03_incorrect_form,E03,Alternating Dumbbell Biceps Curl,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E03_counter,E03,Alternating Dumbbell Biceps Curl,counter,full cycle counted; partial separate,NOT_RUN,,,
-E03_side_policy,E03,Alternating Dumbbell Biceps Curl,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
-E03_tracking_loss,E03,Alternating Dumbbell Biceps Curl,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E03_recovery,E03,Alternating Dumbbell Biceps Curl,recovery,stable resume without false count,NOT_RUN,,,
-E03_ghost_position,E03,Alternating Dumbbell Biceps Curl,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E03_camera_angle,E03,Alternating Dumbbell Biceps Curl,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E03_summary,E03,Alternating Dumbbell Biceps Curl,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E04_manual,E04,Dumbbell Shoulder Press,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E04_automatic,E04,Dumbbell Shoulder Press,automatic,correct class or explicit unknown,NOT_RUN,,,
-E04_correct_form,E04,Dumbbell Shoulder Press,correct_form,human/source labeled correct,NOT_RUN,,,
-E04_incorrect_form,E04,Dumbbell Shoulder Press,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E04_counter,E04,Dumbbell Shoulder Press,counter,full cycle counted; partial separate,NOT_RUN,,,
-E04_side_policy,E04,Dumbbell Shoulder Press,side_policy,one_complete_cycle,NOT_RUN,,,
-E04_tracking_loss,E04,Dumbbell Shoulder Press,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E04_recovery,E04,Dumbbell Shoulder Press,recovery,stable resume without false count,NOT_RUN,,,
-E04_ghost_position,E04,Dumbbell Shoulder Press,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E04_camera_angle,E04,Dumbbell Shoulder Press,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E04_summary,E04,Dumbbell Shoulder Press,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E05_manual,E05,Bent-over Dumbbell Row,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E05_automatic,E05,Bent-over Dumbbell Row,automatic,correct class or explicit unknown,NOT_RUN,,,
-E05_correct_form,E05,Bent-over Dumbbell Row,correct_form,human/source labeled correct,NOT_RUN,,,
-E05_incorrect_form,E05,Bent-over Dumbbell Row,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E05_counter,E05,Bent-over Dumbbell Row,counter,full cycle counted; partial separate,NOT_RUN,,,
-E05_side_policy,E05,Bent-over Dumbbell Row,side_policy,one_complete_cycle,NOT_RUN,,,
-E05_tracking_loss,E05,Bent-over Dumbbell Row,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E05_recovery,E05,Bent-over Dumbbell Row,recovery,stable resume without false count,NOT_RUN,,,
-E05_ghost_position,E05,Bent-over Dumbbell Row,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E05_camera_angle,E05,Bent-over Dumbbell Row,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E05_summary,E05,Bent-over Dumbbell Row,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E06_manual,E06,Overhead Triceps Extension,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E06_automatic,E06,Overhead Triceps Extension,automatic,correct class or explicit unknown,NOT_RUN,,,
-E06_correct_form,E06,Overhead Triceps Extension,correct_form,human/source labeled correct,NOT_RUN,,,
-E06_incorrect_form,E06,Overhead Triceps Extension,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E06_counter,E06,Overhead Triceps Extension,counter,full cycle counted; partial separate,NOT_RUN,,,
-E06_side_policy,E06,Overhead Triceps Extension,side_policy,one_complete_cycle,NOT_RUN,,,
-E06_tracking_loss,E06,Overhead Triceps Extension,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E06_recovery,E06,Overhead Triceps Extension,recovery,stable resume without false count,NOT_RUN,,,
-E06_ghost_position,E06,Overhead Triceps Extension,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E06_camera_angle,E06,Overhead Triceps Extension,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E06_summary,E06,Overhead Triceps Extension,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E07_manual,E07,Dumbbell Side Bend,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E07_automatic,E07,Dumbbell Side Bend,automatic,correct class or explicit unknown,NOT_RUN,,,
-E07_correct_form,E07,Dumbbell Side Bend,correct_form,human/source labeled correct,NOT_RUN,,,
-E07_incorrect_form,E07,Dumbbell Side Bend,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E07_counter,E07,Dumbbell Side Bend,counter,full cycle counted; partial separate,NOT_RUN,,,
-E07_side_policy,E07,Dumbbell Side Bend,side_policy,one_complete_cycle,NOT_RUN,,,
-E07_tracking_loss,E07,Dumbbell Side Bend,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E07_recovery,E07,Dumbbell Side Bend,recovery,stable resume without false count,NOT_RUN,,,
-E07_ghost_position,E07,Dumbbell Side Bend,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E07_camera_angle,E07,Dumbbell Side Bend,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E07_summary,E07,Dumbbell Side Bend,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E08_manual,E08,Incline Push-up,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E08_automatic,E08,Incline Push-up,automatic,correct class or explicit unknown,NOT_RUN,,,
-E08_correct_form,E08,Incline Push-up,correct_form,human/source labeled correct,NOT_RUN,,,
-E08_incorrect_form,E08,Incline Push-up,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E08_counter,E08,Incline Push-up,counter,full cycle counted; partial separate,NOT_RUN,,,
-E08_side_policy,E08,Incline Push-up,side_policy,one_complete_cycle,NOT_RUN,,,
-E08_tracking_loss,E08,Incline Push-up,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E08_recovery,E08,Incline Push-up,recovery,stable resume without false count,NOT_RUN,,,
-E08_ghost_position,E08,Incline Push-up,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E08_camera_angle,E08,Incline Push-up,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E08_summary,E08,Incline Push-up,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E09_manual,E09,Stationary Lunge,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E09_automatic,E09,Stationary Lunge,automatic,correct class or explicit unknown,NOT_RUN,,,
-E09_correct_form,E09,Stationary Lunge,correct_form,human/source labeled correct,NOT_RUN,,,
-E09_incorrect_form,E09,Stationary Lunge,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E09_counter,E09,Stationary Lunge,counter,full cycle counted; partial separate,NOT_RUN,,,
-E09_side_policy,E09,Stationary Lunge,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
-E09_tracking_loss,E09,Stationary Lunge,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E09_recovery,E09,Stationary Lunge,recovery,stable resume without false count,NOT_RUN,,,
-E09_ghost_position,E09,Stationary Lunge,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E09_camera_angle,E09,Stationary Lunge,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E09_summary,E09,Stationary Lunge,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E10_manual,E10,Standing Arm Abduction,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E10_automatic,E10,Standing Arm Abduction,automatic,correct class or explicit unknown,NOT_RUN,,,
-E10_correct_form,E10,Standing Arm Abduction,correct_form,human/source labeled correct,NOT_RUN,,,
-E10_incorrect_form,E10,Standing Arm Abduction,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E10_counter,E10,Standing Arm Abduction,counter,full cycle counted; partial separate,NOT_RUN,,,
-E10_side_policy,E10,Standing Arm Abduction,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
-E10_tracking_loss,E10,Standing Arm Abduction,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E10_recovery,E10,Standing Arm Abduction,recovery,stable resume without false count,NOT_RUN,,,
-E10_ghost_position,E10,Standing Arm Abduction,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E10_camera_angle,E10,Standing Arm Abduction,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E10_summary,E10,Standing Arm Abduction,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E11_manual,E11,Standing Leg Abduction,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E11_automatic,E11,Standing Leg Abduction,automatic,correct class or explicit unknown,NOT_RUN,,,
-E11_correct_form,E11,Standing Leg Abduction,correct_form,human/source labeled correct,NOT_RUN,,,
-E11_incorrect_form,E11,Standing Leg Abduction,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E11_counter,E11,Standing Leg Abduction,counter,full cycle counted; partial separate,NOT_RUN,,,
-E11_side_policy,E11,Standing Leg Abduction,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
-E11_tracking_loss,E11,Standing Leg Abduction,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E11_recovery,E11,Standing Leg Abduction,recovery,stable resume without false count,NOT_RUN,,,
-E11_ghost_position,E11,Standing Leg Abduction,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E11_camera_angle,E11,Standing Leg Abduction,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E11_summary,E11,Standing Leg Abduction,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E12_manual,E12,Arm V-W,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E12_automatic,E12,Arm V-W,automatic,correct class or explicit unknown,NOT_RUN,,,
-E12_correct_form,E12,Arm V-W,correct_form,human/source labeled correct,NOT_RUN,,,
-E12_incorrect_form,E12,Arm V-W,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E12_counter,E12,Arm V-W,counter,full cycle counted; partial separate,NOT_RUN,,,
-E12_side_policy,E12,Arm V-W,side_policy,one_complete_cycle,NOT_RUN,,,
-E12_tracking_loss,E12,Arm V-W,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E12_recovery,E12,Arm V-W,recovery,stable resume without false count,NOT_RUN,,,
-E12_ghost_position,E12,Arm V-W,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E12_camera_angle,E12,Arm V-W,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E12_summary,E12,Arm V-W,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-E13_manual,E13,Standing Shoulder Extension,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
-E13_automatic,E13,Standing Shoulder Extension,automatic,correct class or explicit unknown,NOT_RUN,,,
-E13_correct_form,E13,Standing Shoulder Extension,correct_form,human/source labeled correct,NOT_RUN,,,
-E13_incorrect_form,E13,Standing Shoulder Extension,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
-E13_counter,E13,Standing Shoulder Extension,counter,full cycle counted; partial separate,NOT_RUN,,,
-E13_side_policy,E13,Standing Shoulder Extension,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
-E13_tracking_loss,E13,Standing Shoulder Extension,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
-E13_recovery,E13,Standing Shoulder Extension,recovery,stable resume without false count,NOT_RUN,,,
-E13_ghost_position,E13,Standing Shoulder Extension,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
-E13_camera_angle,E13,Standing Shoulder Extension,camera_angle,unsupported measurement explained,NOT_RUN,,,
-E13_summary,E13,Standing Shoulder Extension,summary,total=correct+incorrect+unknown,NOT_RUN,,,
-POSTURE_goodposture,POSTURE,Sitting Posture,goodposture,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_forwardbadposture,POSTURE,Sitting Posture,forwardbadposture,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_backwardbadposture,POSTURE,Sitting Posture,backwardbadposture,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_no_person,POSTURE,Sitting Posture,no_person,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_unmeasurable,POSTURE,Sitting Posture,unmeasurable,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_transient_change,POSTURE,Sitting Posture,transient_change,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_persistent_alert,POSTURE,Sitting Posture,persistent_alert,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_cooldown,POSTURE,Sitting Posture,cooldown,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_time_accounting,POSTURE,Sitting Posture,time_accounting,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_pause,POSTURE,Sitting Posture,pause,correct state/time; no unsupported trained class,NOT_RUN,,,
-POSTURE_no_training_capture,POSTURE,Sitting Posture,no_training_capture,correct state/time; no unsupported trained class,NOT_RUN,,,
+case_id,exercise_id,exercise,scenario,expected,status,clip_path,observed,evidence_path
+
+E01_manual,E01,Bodyweight Squat,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E01_automatic,E01,Bodyweight Squat,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E01_correct_form,E01,Bodyweight Squat,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E01_incorrect_form,E01,Bodyweight Squat,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E01_counter,E01,Bodyweight Squat,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E01_side_policy,E01,Bodyweight Squat,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E01_tracking_loss,E01,Bodyweight Squat,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E01_recovery,E01,Bodyweight Squat,recovery,stable resume without false count,NOT_RUN,,,
+
+E01_ghost_position,E01,Bodyweight Squat,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E01_camera_angle,E01,Bodyweight Squat,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E01_summary,E01,Bodyweight Squat,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E02_manual,E02,Push-up,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E02_automatic,E02,Push-up,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E02_correct_form,E02,Push-up,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E02_incorrect_form,E02,Push-up,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E02_counter,E02,Push-up,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E02_side_policy,E02,Push-up,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E02_tracking_loss,E02,Push-up,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E02_recovery,E02,Push-up,recovery,stable resume without false count,NOT_RUN,,,
+
+E02_ghost_position,E02,Push-up,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E02_camera_angle,E02,Push-up,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E02_summary,E02,Push-up,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E03_manual,E03,Alternating Dumbbell Biceps Curl,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E03_automatic,E03,Alternating Dumbbell Biceps Curl,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E03_correct_form,E03,Alternating Dumbbell Biceps Curl,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E03_incorrect_form,E03,Alternating Dumbbell Biceps Curl,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E03_counter,E03,Alternating Dumbbell Biceps Curl,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E03_side_policy,E03,Alternating Dumbbell Biceps Curl,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
+
+E03_tracking_loss,E03,Alternating Dumbbell Biceps Curl,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E03_recovery,E03,Alternating Dumbbell Biceps Curl,recovery,stable resume without false count,NOT_RUN,,,
+
+E03_ghost_position,E03,Alternating Dumbbell Biceps Curl,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E03_camera_angle,E03,Alternating Dumbbell Biceps Curl,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E03_summary,E03,Alternating Dumbbell Biceps Curl,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E04_manual,E04,Dumbbell Shoulder Press,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E04_automatic,E04,Dumbbell Shoulder Press,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E04_correct_form,E04,Dumbbell Shoulder Press,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E04_incorrect_form,E04,Dumbbell Shoulder Press,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E04_counter,E04,Dumbbell Shoulder Press,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E04_side_policy,E04,Dumbbell Shoulder Press,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E04_tracking_loss,E04,Dumbbell Shoulder Press,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E04_recovery,E04,Dumbbell Shoulder Press,recovery,stable resume without false count,NOT_RUN,,,
+
+E04_ghost_position,E04,Dumbbell Shoulder Press,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E04_camera_angle,E04,Dumbbell Shoulder Press,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E04_summary,E04,Dumbbell Shoulder Press,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E05_manual,E05,Bent-over Dumbbell Row,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E05_automatic,E05,Bent-over Dumbbell Row,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E05_correct_form,E05,Bent-over Dumbbell Row,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E05_incorrect_form,E05,Bent-over Dumbbell Row,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E05_counter,E05,Bent-over Dumbbell Row,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E05_side_policy,E05,Bent-over Dumbbell Row,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E05_tracking_loss,E05,Bent-over Dumbbell Row,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E05_recovery,E05,Bent-over Dumbbell Row,recovery,stable resume without false count,NOT_RUN,,,
+
+E05_ghost_position,E05,Bent-over Dumbbell Row,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E05_camera_angle,E05,Bent-over Dumbbell Row,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E05_summary,E05,Bent-over Dumbbell Row,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E06_manual,E06,Overhead Triceps Extension,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E06_automatic,E06,Overhead Triceps Extension,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E06_correct_form,E06,Overhead Triceps Extension,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E06_incorrect_form,E06,Overhead Triceps Extension,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E06_counter,E06,Overhead Triceps Extension,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E06_side_policy,E06,Overhead Triceps Extension,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E06_tracking_loss,E06,Overhead Triceps Extension,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E06_recovery,E06,Overhead Triceps Extension,recovery,stable resume without false count,NOT_RUN,,,
+
+E06_ghost_position,E06,Overhead Triceps Extension,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E06_camera_angle,E06,Overhead Triceps Extension,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E06_summary,E06,Overhead Triceps Extension,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E07_manual,E07,Dumbbell Side Bend,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E07_automatic,E07,Dumbbell Side Bend,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E07_correct_form,E07,Dumbbell Side Bend,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E07_incorrect_form,E07,Dumbbell Side Bend,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E07_counter,E07,Dumbbell Side Bend,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E07_side_policy,E07,Dumbbell Side Bend,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E07_tracking_loss,E07,Dumbbell Side Bend,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E07_recovery,E07,Dumbbell Side Bend,recovery,stable resume without false count,NOT_RUN,,,
+
+E07_ghost_position,E07,Dumbbell Side Bend,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E07_camera_angle,E07,Dumbbell Side Bend,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E07_summary,E07,Dumbbell Side Bend,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E08_manual,E08,Incline Push-up,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E08_automatic,E08,Incline Push-up,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E08_correct_form,E08,Incline Push-up,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E08_incorrect_form,E08,Incline Push-up,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E08_counter,E08,Incline Push-up,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E08_side_policy,E08,Incline Push-up,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E08_tracking_loss,E08,Incline Push-up,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E08_recovery,E08,Incline Push-up,recovery,stable resume without false count,NOT_RUN,,,
+
+E08_ghost_position,E08,Incline Push-up,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E08_camera_angle,E08,Incline Push-up,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E08_summary,E08,Incline Push-up,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E09_manual,E09,Stationary Lunge,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E09_automatic,E09,Stationary Lunge,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E09_correct_form,E09,Stationary Lunge,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E09_incorrect_form,E09,Stationary Lunge,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E09_counter,E09,Stationary Lunge,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E09_side_policy,E09,Stationary Lunge,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
+
+E09_tracking_loss,E09,Stationary Lunge,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E09_recovery,E09,Stationary Lunge,recovery,stable resume without false count,NOT_RUN,,,
+
+E09_ghost_position,E09,Stationary Lunge,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E09_camera_angle,E09,Stationary Lunge,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E09_summary,E09,Stationary Lunge,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E10_manual,E10,Standing Arm Abduction,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E10_automatic,E10,Standing Arm Abduction,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E10_correct_form,E10,Standing Arm Abduction,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E10_incorrect_form,E10,Standing Arm Abduction,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E10_counter,E10,Standing Arm Abduction,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E10_side_policy,E10,Standing Arm Abduction,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
+
+E10_tracking_loss,E10,Standing Arm Abduction,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E10_recovery,E10,Standing Arm Abduction,recovery,stable resume without false count,NOT_RUN,,,
+
+E10_ghost_position,E10,Standing Arm Abduction,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E10_camera_angle,E10,Standing Arm Abduction,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E10_summary,E10,Standing Arm Abduction,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E11_manual,E11,Standing Leg Abduction,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E11_automatic,E11,Standing Leg Abduction,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E11_correct_form,E11,Standing Leg Abduction,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E11_incorrect_form,E11,Standing Leg Abduction,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E11_counter,E11,Standing Leg Abduction,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E11_side_policy,E11,Standing Leg Abduction,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
+
+E11_tracking_loss,E11,Standing Leg Abduction,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E11_recovery,E11,Standing Leg Abduction,recovery,stable resume without false count,NOT_RUN,,,
+
+E11_ghost_position,E11,Standing Leg Abduction,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E11_camera_angle,E11,Standing Leg Abduction,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E11_summary,E11,Standing Leg Abduction,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E12_manual,E12,Arm V-W,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E12_automatic,E12,Arm V-W,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E12_correct_form,E12,Arm V-W,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E12_incorrect_form,E12,Arm V-W,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E12_counter,E12,Arm V-W,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E12_side_policy,E12,Arm V-W,side_policy,one_complete_cycle,NOT_RUN,,,
+
+E12_tracking_loss,E12,Arm V-W,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E12_recovery,E12,Arm V-W,recovery,stable resume without false count,NOT_RUN,,,
+
+E12_ghost_position,E12,Arm V-W,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E12_camera_angle,E12,Arm V-W,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E12_summary,E12,Arm V-W,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+E13_manual,E13,Standing Shoulder Extension,manual,correct profile; setup Ghost; stable framing and ready countdown; Ghost hidden and live skeleton visible during analysis,NOT_RUN,,,
+
+E13_automatic,E13,Standing Shoulder Extension,automatic,correct class or explicit unknown,NOT_RUN,,,
+
+E13_correct_form,E13,Standing Shoulder Extension,correct_form,human/source labeled correct,NOT_RUN,,,
+
+E13_incorrect_form,E13,Standing Shoulder Extension,incorrect_form,source labeled incorrect with observable explanation,NOT_RUN,,,
+
+E13_counter,E13,Standing Shoulder Extension,counter,full cycle counted; partial separate,NOT_RUN,,,
+
+E13_side_policy,E13,Standing Shoulder Extension,side_policy,one_complete_cycle_per_side,NOT_RUN,,,
+
+E13_tracking_loss,E13,Standing Shoulder Extension,tracking_loss,pause without false count or false bad form,NOT_RUN,,,
+
+E13_recovery,E13,Standing Shoulder Extension,recovery,stable resume without false count,NOT_RUN,,,
+
+E13_ghost_position,E13,Standing Shoulder Extension,ghost_position,valid joints permit left/center/right; Ghost only setup; live skeleton remains after ready and during framing warnings,NOT_RUN,,,
+
+E13_camera_angle,E13,Standing Shoulder Extension,camera_angle,unsupported measurement explained,NOT_RUN,,,
+
+E13_summary,E13,Standing Shoulder Extension,summary,total=correct+incorrect+unknown,NOT_RUN,,,
+
+POSTURE_goodposture,POSTURE,Sitting Posture,goodposture,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_forwardbadposture,POSTURE,Sitting Posture,forwardbadposture,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_backwardbadposture,POSTURE,Sitting Posture,backwardbadposture,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_no_person,POSTURE,Sitting Posture,no_person,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_unmeasurable,POSTURE,Sitting Posture,unmeasurable,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_transient_change,POSTURE,Sitting Posture,transient_change,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_persistent_alert,POSTURE,Sitting Posture,persistent_alert,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_cooldown,POSTURE,Sitting Posture,cooldown,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_time_accounting,POSTURE,Sitting Posture,time_accounting,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_pause,POSTURE,Sitting Posture,pause,correct state/time; no unsupported trained class,NOT_RUN,,,
+
+POSTURE_no_training_capture,POSTURE,Sitting Posture,no_training_capture,correct state/time; no unsupported trained class,NOT_RUN,,,
+

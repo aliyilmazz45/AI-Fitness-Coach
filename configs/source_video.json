@@ -1,0 +1,10 @@
+{
+  "schema": "source_video_analysis_v1",
+  "recognition_summary": "results/current13_training/20261210T194145_d0a64d8d/summary.json",
+  "form_summary": "results/form_duration_trial/20261210T205307_6747eb72/summary.json",
+  "allowed_partitions": ["train", "validation"],
+  "cpu_threads": 2,
+  "timeout_s": 300,
+  "runtime_activation_allowed": false,
+  "test_evaluation_allowed": false
+}

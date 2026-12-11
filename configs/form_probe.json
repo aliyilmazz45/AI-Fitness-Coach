@@ -1,0 +1,27 @@
+{
+  "schema": "frozen_form_probe_protocol_v1",
+  "parent_summary": "results/temporal_bag_training/20261208T042507_c94ac650/summary.json",
+  "parent_architecture": "gru",
+  "variants": ["mean_only", "mean_std_max"],
+  "seed": 42,
+  "hidden_dim": 32,
+  "dropout": 0.25,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 32,
+  "max_epochs": 16,
+  "early_stopping_patience": 4,
+  "minimum_selection_improvement": 0.001,
+  "encoding_chunk_windows": 128,
+  "cpu_threads": 2,
+  "selection_metric": "all_validation_video_form_macro_f1",
+  "statistics_clip": 8.0,
+  "hypothesis": "Mean-only video pooling may suppress variation or brief extreme window evidence; test frozen neural window representations with mean, population standard deviation and maximum.",
+  "constraints": [
+    "Frozen parent encoder, recognition head and exercise embeddings; form heads only are trained",
+    "Same head dimensions, initialization, optimizer, video batches and split in both variants; unused control channels are zero",
+    "All usable windows for both variants, one label and loss per video, train-only statistics scaling",
+    "No test arrays, new repetition boundaries, camera training data, runtime activation or threshold tuning",
+    "Development validation reused after parent selection; not a final independent test or end-to-end pooling ablation"
+  ]
+}

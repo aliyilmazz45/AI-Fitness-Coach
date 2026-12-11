@@ -1,0 +1,11 @@
+{
+  "schema": "squat_counter_review_v2",
+  "status": "research_only_not_runtime",
+  "baseline_quantiles": [0.1, 0.25],
+  "target_quantiles": [0.75, 0.9],
+  "hysteresis_inset_fraction": 0.12,
+  "minimum_train_span_deg": 10.0,
+  "phase_hold_s": 0.08,
+  "min_cycle_s": 0.6,
+  "max_cycle_s": 12.0
+}

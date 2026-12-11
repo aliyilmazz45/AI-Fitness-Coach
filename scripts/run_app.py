@@ -16,15 +16,22 @@ def main():
     parser.add_argument("--model", type=Path, default=ROOT / "models/pose_landmarker_full.task")
     parser.add_argument("--smoke-seconds", type=float, default=0)
     parser.add_argument("--report", type=Path)
+    parser.add_argument('--exercise',choices=[f'E{i:02d}' for i in range(1,14)],default='E01')
+    parser.add_argument('--quit-after-video',action='store_true',help='Close after natural video EOF and source model completion')
+    parser.add_argument("--mode",choices=['manual','automatic','posture'],default='manual',
+                        help='Initial application mode; no camera recording')
     args = parser.parse_args()
     if args.video and args.camera is not None:
         parser.error("Choose --video or --camera, not both")
+    if args.quit_after_video and not args.video:parser.error('--quit-after-video requires --video')
     logging.basicConfig(level=logging.INFO)
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
     from ai_fitness_coach.ui.window import CoachWindow
     app = QApplication(sys.argv[:1])
     window = CoachWindow(ROOT, args.model)
+    window.mode.setCurrentIndex(['manual','automatic','posture'].index(args.mode))
+    window.exercises.setCurrentIndex(int(args.exercise[1:])-1)
     window.show()
     if args.video:
         QTimer.singleShot(0, lambda: window.start(str(args.video.resolve())))
@@ -32,6 +39,10 @@ def main():
         QTimer.singleShot(0, lambda: window.start(args.camera))
     if args.smoke_seconds:
         QTimer.singleShot(int(args.smoke_seconds * 1000), window.close)
+    if args.quit_after_video:
+        finish_timer=QTimer(window)
+        finish_timer.timeout.connect(lambda:window.close() if window.last_worker_frames>0 and window.worker is None and not window.source_jobs else None)
+        finish_timer.start(200)
     code = app.exec()
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

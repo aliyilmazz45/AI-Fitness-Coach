@@ -1,0 +1,17 @@
+{
+  "schema": "rehab24_form_diagnostics_v1",
+  "parent_summary": "results/rehab24_core_training/20261209T175118_a0799e64/summary.json",
+  "minimum_same_chain_fraction": 0.8,
+  "visual_cells": [["E08", "camera17"], ["E08", "camera18"], ["E09", "camera17"], ["E09", "camera18"]],
+  "visual_fractions": [0.25, 0.5, 0.75],
+  "visual_selection": "first_train_source_recording_with_both_labels_same_orientation_and_subtype_then_first_rep_per_label",
+  "training_inference": "all_existing_windows_at_selected_checkpoints_without_fit",
+  "validation": "frozen_prediction_csv_and_metadata_only",
+  "constraints": [
+    "No validation/test coordinate arrays opened",
+    "No fitting, threshold tuning, relabeling or runtime activation",
+    "Core-view labels are not frame-form labels or exact repetition boundaries",
+    "Camera views and matched repetitions are correlated; no independent person or causal claim",
+    "Source side diagnosis is descriptive and does not activate an automatic side policy"
+  ]
+}

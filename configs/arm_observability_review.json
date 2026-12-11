@@ -1,0 +1,13 @@
+{
+  "schema": "arm_observability_review_v1",
+  "status": "research_only_not_runtime",
+  "joint_policies": ["full_chain", "count_without_wrist"],
+  "variants": ["unchanged", "small_phase_margin", "shorter_dwell"],
+  "phase_margin_fraction_per_end": 0.05,
+  "phase_margin_max_deg": 2.0,
+  "shorter_dwell_s": 0.06,
+  "selection": "higher_validation_f1_with_no_more_false_positives_and_no_worse_mae",
+  "visibility_threshold_unchanged": true,
+  "event_matching_tolerance_unchanged": true,
+  "missing_frames_are_not_interpolated": true
+}

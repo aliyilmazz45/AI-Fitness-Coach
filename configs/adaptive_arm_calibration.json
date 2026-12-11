@@ -1,0 +1,18 @@
+{
+  "schema": "adaptive_arm_review_v1",
+  "status": "research_only_not_runtime",
+  "window_candidates_s": [6.0, 10.0],
+  "settings": {
+    "warmup_s": 3.0,
+    "minimum_span_deg": 5.0,
+    "minimum_samples": 30,
+    "low_quantile": 0.1,
+    "high_quantile": 0.9,
+    "baseline_fraction": 0.12,
+    "target_fraction": 0.88,
+    "phase_hold_s": 0.08,
+    "min_cycle_s": 0.6,
+    "max_cycle_s": 12.0,
+    "max_gap_s": 0.35
+  }
+}

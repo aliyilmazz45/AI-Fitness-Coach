@@ -1,0 +1,19 @@
+{
+  "schema": "arm_counter_review_v1",
+  "status": "research_only_not_runtime",
+  "exercises": ["E10", "E13"],
+  "signal_kinds": ["signed_plane", "elevation"],
+  "visibility_threshold": 0.7,
+  "baseline_quantiles": [0.25, 0.5],
+  "target_quantiles": [0.1, 0.25],
+  "hysteresis_inset_fraction": 0.12,
+  "minimum_train_span_deg": 5.0,
+  "minimum_training_ranges": 10,
+  "minimum_range_coverage": 0.8,
+  "minimum_range_frames": 6,
+  "phase_hold_s": 0.08,
+  "min_cycle_s": 0.6,
+  "max_cycle_s": 12.0,
+  "fps": 30,
+  "matching_tolerance_s": 0.5
+}

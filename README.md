@@ -1,90 +1,74 @@
 # AI Fitness Coach
 
-**Real-Time Exercise Recognition, Form Assessment, Repetition Counting and Posture Analysis Using Deep Learning**
+A local Python desktop project for a Deep Learning course, covering **13 exercises and a separate sitting-posture module**. It combines MediaPipe Pose33, PyTorch temporal models, OpenCV and PySide6.
 
-A Deep Learning course project targeting **13 mandatory exercises and an independent sitting-posture module**, built as a local Python desktop application.
+**Status: in development.** Registered dataset videos can produce source-unit recognition and manual form predictions in the UI after playback finishes. Reliable live exercise recognition, form assessment and all 13 repetition profiles are **not accepted for use yet**. See the [current public status](docs/PUBLIC_STATUS.md).
 
-> **In development.** The current prototype displays camera or video frames with a real MediaPipe skeleton in a responsive PySide6 interface. Exercise recognition, form assessment, repetition counting, Ghost Overlay and sitting-posture assessment are planned and are not implemented yet. No trained exercise classifier or final accuracy results are included.
+## What currently works
 
-## Current progress
+- Camera/existing-video capture, background pose processing and a live 33-point skeleton.
+- All 13 manual exercise choices, framing checks, stable preparation and countdown.
+- Local source-derived Ghost guides during preparation; the Ghost hides after readiness while the live skeleton remains visible. Ghost assets require local source preparation.
+- Registered-source video recognition and exercise-conditioned form inference in a separate background process, with video/annotation boundaries preserved.
+- Per-channel form feedback delivery, explicit uncertainty, stale-result cancellation and supported-joint highlighting. No accepted live form provider is enabled.
+- Full-cycle counter engines and an offline evaluation pipeline for every exercise; live profiles remain disabled because acceptance is incomplete.
+- Experimental sitting-posture geometry and appropriate/inappropriate/unmeasurable duration tracking when a compatible local artifact is present.
+- Reproducible source audits, grouped-training utilities, checkpoint verification, tests and performance reporting.
 
-| Area | Status |
-|---|---|
-| Local camera/video capture and 33-point skeleton | Implemented |
-| Background pose worker and start/stop/restart controls | Implemented |
-| Menu with all 13 exercise choices | Implemented; analysis not connected |
-| Source-data audit and duplicate/label quality gates | Initial automated audit completed; quality issues remain open |
-| Shared feature pipeline and subject/group splits | Next development stages |
-| Exercise/form models, counters, Ghost and posture module | Planned |
+## Measured results and limits
 
-The data audit found contradictory duplicate videos, uncertain repetition boundaries and possible image leakage across supplied splits. These require quality gates before training; downloaded data is not automatically training-ready. No benchmark or model accuracy is claimed.
+| Measurement | Result | Scope |
+| --- | ---: | --- |
+| Exercise recognition accuracy | 95.35% | Conditional source-unit validation across 13 classes |
+| Separate form accuracy | 58.18% | Conditional manual source-unit validation; insufficient for reliable live assessment |
+| Processing throughput | 27.13 FPS | One 129-frame prerecorded-video run; not a general live-camera benchmark |
+| Runtime test run | 215 passed, 12 skipped | Existing local environment; missing training dependencies account for skips |
+| Model tests | 25 passed | Separate PyTorch environment |
+
+These are different evaluation units. Dataset views are correlated, cross-source identity independence remains unresolved, and the final test has not been evaluated. Source-video labels are not frame or repetition labels. Detailed counter errors and live product acceptance remain open; passing software tests does not establish exercise accuracy.
 
 ## Exercise scope
 
-| Category | Mandatory exercises |
-|---|---|
+| Category | Exercises |
+| --- | --- |
 | Bodyweight | Bodyweight Squat; Push-up |
 | Dumbbell | Alternating Dumbbell Biceps Curl; Dumbbell Shoulder Press; Bent-over Dumbbell Row; Overhead Triceps Extension; Dumbbell Side Bend |
 | Functional | Incline Push-up; Stationary Lunge; Standing Arm Abduction; Standing Leg Abduction; Arm V-W; Standing Shoulder Extension |
 
-Sitting posture is a separate module with suitable, forward-lean and backward-lean targets, subject to supported data. No-person and unmeasurable are runtime states. It tracks time rather than repetitions and is not a medical diagnostic system.
+Sitting posture is independent of these 13 exercises. It tracks time, not repetitions, and is not a medical diagnostic system.
 
-## Intended application flow
-
-1. Select an exercise or use automatic recognition once its model is available.
-2. A Ghost reference explains camera angle, starting position and required body regions. Pixel-perfect silhouette matching is not required.
-3. Once the required joints are reliably framed and the ready/countdown stage completes, the Ghost disappears.
-4. The user's **live skeleton remains visible throughout the exercise**. Supported form errors will be highlighted and explained with text.
-5. Completed repetitions are tracked independently of form quality; correct, incorrect and unmeasurable repetitions remain distinguishable. A session summary is planned.
-
-Missing joints must produce an unmeasurable/framing warning, not a fabricated form error. Detailed error explanations require suitable annotations or validated geometric rules.
-
-## Quick start — Windows / Python 3.12
+## Quick start — Windows
 
 ```powershell
 git clone https://github.com/aliyilmazz45/AI-Fitness-Coach.git
 cd AI-Fitness-Coach
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-runtime-lock.txt
-.\.venv\Scripts\python.exe scripts/download_pose_model.py
-.\.venv\Scripts\python.exe scripts/run_app.py
+.venv\Scripts\python.exe -m pip install -r requirements-runtime-lock.txt
+.venv\Scripts\python.exe scripts/download_pose_model.py
+.venv\Scripts\python.exe scripts/run_app.py
 ```
 
-The pose downloader retrieves the official MediaPipe Full bundle, approximately **9.4 MB**, and records its source and local checksum. Existing weights are checked before reuse. Model weights are not bundled with Git.
+After setup, double-click **Baslat.cmd**. The interface is Turkish. The tested runtime and training environments are separate; a fresh-machine installation has not yet been accepted. Source datasets, trained weights, Ghost references, private split manifests and research outputs are intentionally excluded from Git. A fresh clone supports pose/UI setup, but trained-source inference and source-derived guides require those separately prepared local artifacts. No prebuilt executable is provided.
 
-After setup, double-click **Baslat.cmd** or use the final command above. Click **Kamerayı başlat** to start the selected camera, **Hazır video aç** to open an existing local clip, and **Durdur** to stop. Close other programs using the camera if the device cannot open. The interface is currently in Turkish.
+Choose **Kamerayı başlat**, **Hazır video aç**, or **Durdur**. Camera frames are processed locally and are not recorded or collected for training. If the camera cannot open, check device access and the selected camera number; camera access failed in the most recent automated environment.
 
-The camera pipeline runs locally and does not save camera footage or create a private training dataset. Landmark positions are estimates; occlusion, angle, lighting and partial framing can reduce reliability. The current exercise selector does not yet generate exercise or form predictions.
+For registered source videos, choose the matching exercise manually before opening a file. Full-source results appear only after natural video completion. Automatic mode does not assume its predicted class is correct for form assessment; manual form output is withheld. Source summaries never update live repetition counters.
 
-## Tests
+See the [Turkish user guide](docs/USER_GUIDE.md), [development guide](docs/DEVELOPMENT.md) and [dataset notes](docs/DATA_SOURCES.md).
+
+## Tests and research tools
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+python -m unittest discover -s tests -p 'test_*models.py' -v
 ```
 
-Rendering and data-quality unit checks run without datasets. Real pose/video integration tests require the separately downloaded Full model and a local Seven Fitness test clip; they are skipped when those assets are absent. The planned exercise acceptance scenarios in `tests/test_cases.csv` remain **NOT_RUN**.
+The second command requires a compatible PyTorch environment. Some tests and research scripts require ignored local source manifests, verified features or checkpoints; the complete recorded suite is not a clean-clone acceptance guarantee. Product scenarios in `tests/test_cases.csv` remain NOT_RUN.
 
-`requirements-runtime-lock.txt` records the tested Windows/Python runtime. `requirements.txt` additionally lists training/offline candidates; training dependencies and GPU support have not been validated as a complete environment.
+Research entry points include `scripts/train_current13.py`, `scripts/train_form_duration.py`, `scripts/evaluate_all_counters.py`, `scripts/analyze_source_video.py` and `scripts/report_project_status.py`. Their input configurations reference local experiment artifacts. Do not treat these as a bundled dataset or rerun completed training merely to launch the UI.
 
-## Architecture and development
+## Data and licensing
 
-Camera/video frames pass through a background capture/MediaPipe worker to a single latest-frame slot consumed by the GUI. Image landmarks and world landmarks remain separate. The initial prototype uses one Full pose model and a simple interface.
+Sources: Seven Fitness Exercises V3, REHAB24-6, REHAB26-ViewAngles and the sitting-posture source described in [DATA_SOURCES](docs/DATA_SOURCES.md). Dataset and model licenses remain separate from this repository; some source use is restricted to non-commercial research. Only free existing sources are used; no private training videos are collected.
 
-Planned learning experiments compare a small number of temporal models, initially GRU and 1D-CNN. Model selection uses validation data; final testing must respect participant, recording, camera-view and duplicate groups.
-
-- [Development guide](docs/DEVELOPMENT.md): modules, data contracts, tests and current limitations.
-- [Data sources](docs/DATA_SOURCES.md): approved sources, label units and local data setup.
-
-## Repository contents and data handling
-
-This public repository contains source code, tests, safe configuration templates and curated documentation. The `.gitignore` uses an explicit root allowlist and excludes:
-
-- Raw/processed datasets, downloaded annotations, sample manifests and local split files.
-- Model weights, checkpoints, local environments and caches.
-- Images, videos, screenshots, recordings, logs and generated audit outputs.
-- Conversation exports, reference documents, workspace memory and machine-specific notes.
-- Credentials, environment files and local download/export state.
-
-Datasets are obtained separately from their official sources under their own terms; this repository does not redistribute them. No private camera training collection is part of the project.
-
-Academic targets are a working UI, evaluated Deep Learning methodology, a three-page report and a PPTX presentation. The implementation and results will be updated as those stages are completed.
+No project source-code license has been selected. The three-page course PDF and PPTX presentation are not included in this update.
