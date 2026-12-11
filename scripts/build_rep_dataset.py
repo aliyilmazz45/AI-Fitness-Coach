@@ -22,7 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "results/current13_training/20261210T194145_d0a64d8d/index.json"
 OUT = ROOT / "data/interim/rep_dataset"
-KEEP = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]
+KEEP = list(range(33))  # D80: ears, heels and foot tips are needed by error-specific form signals
 
 
 def cache_map():

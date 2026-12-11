@@ -57,7 +57,8 @@ class FormModel:
             raw += t["value"][node]
         return raw
 
-    def predict(self, features):
+    def predict(self, features, sequence_probability=None, sequence_mode=None):
+        """sequence_mode: None (feature model), 'cnn' (D80 temporal net decides) or 'mean' (average)."""
         x = np.asarray(features, float)
         if x.shape != (len(self.features),):
             raise ValueError("Feature vector does not match the model schema")
@@ -74,9 +75,16 @@ class FormModel:
             p = _sigmoid(self._gb_raw(x))
             dev = np.abs(np.nan_to_num((x - self.ref_mean) / self.ref_std))
             order = np.argsort(-dev)
+        if sequence_probability is not None and sequence_mode in {"cnn", "mean"}:
+            p = float(sequence_probability) if sequence_mode == "cnn" else 0.5 * (p + float(sequence_probability))
+            dev = np.abs(np.nan_to_num((x - self.ref_mean) / self.ref_std))
+            order = np.argsort(-dev)
         label = "incorrect" if p >= self.upper else "correct" if p <= self.lower else "unknown"
-        top = self.features[int(order[0])]
-        z_top = (x[int(order[0])] - self.ref_mean[int(order[0])]) / self.ref_std[int(order[0])]
+        # camera view (view_yaw) is context, never presented as the user's form error
+        explainable = [int(i) for i in order if not self.features[int(i)].startswith("view_yaw")]
+        top_i = explainable[0] if explainable else int(order[0])
+        top = self.features[top_i]
+        z_top = (x[top_i] - self.ref_mean[top_i]) / self.ref_std[top_i]
         direction = "yüksek" if z_top > 0 else "düşük"
         if label == "incorrect":
             explanation = f"En belirgin sapma: {feature_label(top)} doğru tekrarlara göre {direction}."

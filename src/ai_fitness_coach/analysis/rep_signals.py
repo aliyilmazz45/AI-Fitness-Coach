@@ -51,7 +51,8 @@ SPECS = {
     "E10": SignalSpec("arm_elevation", "active_side", "low", 35.0),
     "E11": SignalSpec("leg_elevation", "active_side", "low", 12.0),
     "E12": SignalSpec("elbow_angle", "combined", "low", 30.0),
-    "E13": SignalSpec("arm_elevation", "active_side", "low", 10.0),
+    # D80: sagittal wrist angle (TRAIN nMAE 0.238 -> 0.137); robust when the far arm is self-occluded.
+    "E13": SignalSpec("arm_extension", "active_side", "low", 8.0),
 }
 
 
@@ -93,6 +94,18 @@ def side_values(world, kind, side):
     elif kind == "leg_elevation":
         chain = [j["hip"], j["knee"], L_SHOULDER, R_SHOULDER]
         value, ok = _vec_angle(xyz[:, j["knee"]] - xyz[:, j["hip"]], trunk_down)
+    elif kind == "arm_extension":
+        # Signed angle of shoulder->wrist from "hanging down" in the body sagittal plane;
+        # positive = behind the body (shoulder extension).
+        chain = [j["shoulder"], j["wrist"], L_SHOULDER, R_SHOULDER, L_HIP, R_HIP]
+        up = -trunk_down / np.maximum(_norm(trunk_down), 1e-9)[:, None]
+        lateral = xyz[:, R_SHOULDER] - xyz[:, L_SHOULDER]
+        lateral = lateral / np.maximum(_norm(lateral), 1e-9)[:, None]
+        forward = np.cross(up, lateral)
+        forward = forward / np.maximum(_norm(forward), 1e-9)[:, None]
+        arm = xyz[:, j["wrist"]] - xyz[:, j["shoulder"]]
+        value = -np.degrees(np.arctan2(np.sum(arm * forward, axis=-1), -np.sum(arm * up, axis=-1)))
+        ok = (_norm(arm) > 1e-9) & (_norm(trunk_down) > 1e-9)
     elif kind == "wrist_height":
         chain = [j["shoulder"], j["wrist"], L_HIP, R_HIP]
         length = _norm(trunk_down)

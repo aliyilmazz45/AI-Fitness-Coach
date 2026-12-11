@@ -85,6 +85,7 @@ def main():
     ap.add_argument("--exercise", required=True)
     ap.add_argument("--cache", help="pose cache path (mode=cache)")
     ap.add_argument("--max-frames", type=int)
+    ap.add_argument("--out", default="results/live_coach_d79", help="output folder relative to project root")
     a = ap.parse_args()
     frames = cache_frames(a.cache) if a.mode == "cache" else video_frames(a.video, a.max_frames)
     t0 = perf_counter()
@@ -99,7 +100,7 @@ def main():
                latency_p50_ms=float(np.percentile(lat, 50)), latency_p95_ms=float(np.percentile(lat, 95)),
                ready_at_s=ready_at, counter=final.counter if final else None, gt_repetitions=len(gt) if gt else None,
                gt_repetitions_after_ready=gt_after_ready, events=events)
-    dest = ROOT / "results/live_coach_d79"; dest.mkdir(parents=True, exist_ok=True)
+    dest = ROOT / a.out; dest.mkdir(parents=True, exist_ok=True)
     name = f"{a.mode}_{a.exercise}_{Path(a.video).stem}.json"
     (dest / name).write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "events"}, ensure_ascii=False))

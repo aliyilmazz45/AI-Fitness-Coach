@@ -15,7 +15,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ai_fitness_coach.analysis.form_features import REP_FEATURES, frame_signals, summarize  # noqa: E402
+from ai_fitness_coach.analysis.form_features import REP_FEATURES, form_signals, summarize  # noqa: E402
 
 INDEX = ROOT / "results/current13_training/20261210T194145_d0a64d8d/index.json"
 DATA = ROOT / "data/interim/rep_dataset/recordings.pkl"
@@ -33,7 +33,7 @@ def main():
             world = np.full((len(rec["world"]), 33, 4), np.nan)
             world[:, rec["joints"]] = rec["world"]
             cache.clear()
-            cache[bag["source_path"]] = frame_signals(world)
+            cache[bag["source_path"]] = form_signals(world)
         sig = cache[bag["source_path"]]
         t = rec["times"]
         if bag["source_id"] == "seven":

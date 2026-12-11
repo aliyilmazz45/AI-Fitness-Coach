@@ -174,9 +174,13 @@ class AdaptiveRepCounter:
     def interrupt(self):
         """Measurement reset (out of frame, mode change): drop phase, keep counts."""
         for c in self.channels.values():
+            # Only a measurement that was actually running can leave a half cycle behind.
+            # Interrupts before any data (Ghost/framing preparation) keep the fresh start,
+            # otherwise the first repetition after "ready" would be lost (D80 fix).
+            if c.last_valid_t is not None or c.phase != "unknown":
+                c.fresh = False
             c.phase, c.left_rest_t, c.p = "unknown", None, None
             c.last_valid_t = None
-            c.fresh = False
 
     def update(self, values, t):
         """values: {channel: float|None}. Returns list of newly completed RepEvents."""

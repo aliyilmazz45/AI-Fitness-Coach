@@ -1,0 +1,20 @@
+{
+  "schema": "evaluation_datasets_v1",
+  "decision": "D80",
+  "policy": "External evaluation only: never used for training, threshold or model selection. Training sources stay in configs/datasets.json.",
+  "datasets": [
+    {
+      "id": "ulred",
+      "name": "University of Liverpool Rehabilitation Exercise Dataset (UL-RED)",
+      "url": "https://datacat.liverpool.ac.uk/2729/",
+      "license": "CC BY 4.0",
+      "access": "direct anonymous HTTPS download per subject zip",
+      "subjects": 10,
+      "used_files": "S*/marker-less/clean/*.amc (Nuitrack 19-joint 3D positions, mm)",
+      "labels_used": "published repetition count per recording (R1 = 1, R3 = 3); no annotation by this project",
+      "exercise_mapping": {"BicepCurls": "E03", "SidewaysBend": "E07", "SidewaysLegLift": "E11", "ArmRaise": "E10", "MiniSquat": "E01 (shallow variant)"},
+      "known_differences": ["no dumbbells", "T-pose at start and end", "depth-sensor skeleton, not MediaPipe RGB", "30 fps assumed (no timestamps)"],
+      "evaluation": "scripts/evaluate_counter_ulred.py -> results/counter_ulred_d80/summary.json"
+    }
+  ]
+}

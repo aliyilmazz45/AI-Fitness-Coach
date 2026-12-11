@@ -11,6 +11,14 @@ Only free, directly accessible existing sources are in the project plan. A free 
 
 Source license declarations are recorded in `configs/datasets.json`. Read the official terms before use, including the academic/non-commercial conditions of the REHAB sources. No dataset license is replaced by this repository's settings.
 
+## External evaluation only (D80)
+
+| Source | Official link | Use |
+|---|---|---|
+| UL-RED (University of Liverpool) | [datacat 2729](https://datacat.liverpool.ac.uk/2729/), CC BY 4.0 | Counter check only (published 1/3 repetition counts; E03, E07, E10, E11, E01 variant). Never used for training or selection. See `configs/evaluation_datasets.json`. |
+
+Evaluated and not added (D80): MM-Fit (label file licence unstated), UI-PRMD (official page 404), EC3D / RepCount-A / Countix / Penn Action (licence unstated), Fitness-AQA / FLEX (request form), QEVD (no repetition counts), InfiniteRep (unreachable). IRDS (CC BY 4.0) noted as a possible E10 form source.
+
 ## Exercise mapping
 
 | Exercise | Candidate sources |

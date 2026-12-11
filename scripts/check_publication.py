@@ -7,12 +7,14 @@ import subprocess
 ROOT=Path(__file__).resolve().parents[1]
 ROOT_FILES={".gitignore",".gitattributes","README.md","Baslat.cmd","requirements.txt",
             "requirements-runtime.txt","requirements-runtime-lock.txt"}
-SPECIAL={"docs/DEVELOPMENT.md","docs/DATA_SOURCES.md","data/README.md",
+SPECIAL={"docs/DEVELOPMENT.md","docs/DATA_SOURCES.md","docs/PUBLIC_STATUS.md","docs/USER_GUIDE.md","data/README.md",
          "models/README.md","assets/ghosts/README.md","tests/test_cases.csv",
-         "models/rep_form_d79/form_models.json","models/live_recognition_d79/model.json"}
+         "models/rep_form_d79/form_models.json","models/live_recognition_d79/model.json",
+         "models/rep_form_d79/form_sequence.json"}
 # Exported JSON runtime models are larger than ordinary public text.
 LARGE_TEXT_LIMITS={"models/rep_form_d79/form_models.json":1_000_000,
-                   "models/live_recognition_d79/model.json":1_000_000}
+                   "models/live_recognition_d79/model.json":1_000_000,
+                   "models/rep_form_d79/form_sequence.json":2_000_000}
 RULES={
     "credential_token":r"(?:github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{24,})",
     "private_key":r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----",

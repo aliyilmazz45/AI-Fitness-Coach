@@ -9,7 +9,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ai_fitness_coach.analysis.adaptive_counter import AdaptiveCounterSettings, AdaptiveRepCounter  # noqa: E402
-from ai_fitness_coach.analysis.form_features import REP_FEATURES, frame_signals, summarize  # noqa: E402
+from ai_fitness_coach.analysis.form_features import REP_FEATURES, form_signals, summarize  # noqa: E402
 from ai_fitness_coach.analysis.live_coach import LiveRepCoach, load_counter_settings, load_form_bank  # noqa: E402
 from ai_fitness_coach.analysis.rep_signals import SPECS, exercise_channels  # noqa: E402
 
@@ -92,10 +92,22 @@ class SignalAndFormTests(unittest.TestCase):
         self.assertGreater(knee, 175)
         self.assertLess(exercise_channels("E01", self.pose(1.0))["motion"][0], knee)
 
+    def test_preparation_interrupts_before_data_keep_first_repetition(self):
+        settings, _ = load_counter_settings(ROOT)
+        counter = AdaptiveRepCounter("E10", settings)
+        for _ in range(30):  # Ghost/framing preparation: session interrupts every frame
+            counter.interrupt()
+        t, events = 0.0, []
+        for _ in range(3):
+            for v in np.r_[np.linspace(5, 80, 30), np.linspace(80, 5, 30), np.full(15, 5.0)]:
+                events += counter.update({"left": None, "right": float(v)}, t)
+                t += 1 / 30
+        self.assertEqual(len(events), 3)
+
     def test_form_bank_covers_13_exercises_and_returns_known_labels(self):
         bank = load_form_bank(ROOT)
         self.assertIsNotNone(bank)
-        sig = frame_signals(np.stack([self.pose(b) for b in np.linspace(0, 1.2, 40)]))
+        sig = form_signals(np.stack([self.pose(b) for b in np.linspace(0, 1.2, 40)]))
         for eid in SPECS:
             model = bank.for_exercise(eid)
             self.assertIsNotNone(model, eid)

@@ -31,6 +31,7 @@
 !/models/rep_form_d79/
 /models/rep_form_d79/*
 !/models/rep_form_d79/form_models.json
+!/models/rep_form_d79/form_sequence.json
 !/models/live_recognition_d79/
 /models/live_recognition_d79/*
 !/models/live_recognition_d79/model.json

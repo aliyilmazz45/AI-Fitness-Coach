@@ -14,7 +14,8 @@ from pathlib import Path
 import numpy as np
 
 from ai_fitness_coach.analysis.adaptive_counter import AdaptiveCounterSettings, AdaptiveRepCounter
-from ai_fitness_coach.analysis.form_features import REP_FEATURES, frame_signals, summarize
+from ai_fitness_coach.analysis.form_features import FORM_SIGNALS, REP_FEATURES, _canonical, form_signals, summarize
+from ai_fitness_coach.analysis.form_sequence import SequenceFormModel, resample_segment
 from ai_fitness_coach.analysis.rep_form import FormModelBank
 from ai_fitness_coach.analysis.rep_signals import exercise_channels
 
@@ -27,6 +28,9 @@ JOINTS_BY_SIGNAL = {
     "trunk_lateral": ("shoulder", "hip"), "trunk_vertical_angle": ("shoulder", "hip"),
     "body_line_angle": ("shoulder", "hip", "ankle"), "knee_ankle_width_ratio": ("knee", "ankle"),
     "wrist_shoulder_width_ratio": ("wrist", "shoulder"), "elbow_shoulder_width_ratio": ("elbow", "shoulder"),
+    "shoulder_elevation": ("ear", "shoulder"), "arm_forward": ("shoulder", "elbow"), "arm_outward": ("shoulder", "elbow"),
+    "heel_lift": ("heel", "foot_index"), "head_lateral": ("ear", "shoulder"), "torso_rotation": ("shoulder", "hip"),
+    "trunk_forward": ("shoulder", "hip"),
 }
 
 
@@ -48,13 +52,16 @@ def highlight_for(feature_name):
 
 
 class LiveRepCoach:
-    def __init__(self, exercise_id, *, settings=None, form_bank=None, root=None):
+    def __init__(self, exercise_id, *, settings=None, form_bank=None, root=None, sequence_model=None):
         self.exercise_id = exercise_id
         if settings is None:
             settings, _ = load_counter_settings(root)
         self.settings = settings
         self.counter = AdaptiveRepCounter(exercise_id, settings)
         self.form_model = form_bank.for_exercise(exercise_id) if form_bank is not None else None
+        self.sequence_model = sequence_model if (sequence_model is not None and self.form_model is not None
+                                                 and self.form_model.unit == "repetition"
+                                                 and sequence_model.mode_for(exercise_id) != "features") else None
         self.buffer = deque()
         self.set_start_s = None
         self.feedback = None
@@ -72,7 +79,7 @@ class LiveRepCoach:
             w = np.asarray(world, dtype=np.float64)[None]
             channels = exercise_channels(self.exercise_id, w, visibility_threshold=self.settings.visibility_threshold)
             values = {k: (None if not np.isfinite(v[0]) else float(v[0])) for k, v in channels.items()}
-            self.buffer.append((t, frame_signals(w)[0]))
+            self.buffer.append((t, form_signals(w)[0]))
             while self.buffer and t - self.buffer[0][0] > BUFFER_S:
                 self.buffer.popleft()
         events = self.counter.update(values, t)
@@ -82,7 +89,7 @@ class LiveRepCoach:
 
     def _segment(self, start, stop):
         rows = [s for (ts, s) in self.buffer if start <= ts <= stop]
-        return np.vstack(rows) if rows else np.empty((0, len(REP_FEATURES)))
+        return np.vstack(rows) if rows else np.empty((0, len(FORM_SIGNALS)))
 
     def _assess(self, event):
         if self.set_start_s is None:
@@ -101,7 +108,13 @@ class LiveRepCoach:
             return
         full = dict(zip(REP_FEATURES, summarize(seg, self.exercise_id, event.completed_s - event.started_s)))
         try:
-            result = self.form_model.predict([full[name] for name in self.form_model.features])
+            override = None
+            if self.sequence_model is not None:
+                p_seq = self.sequence_model.probability(resample_segment(_canonical(seg, self.exercise_id)), self.exercise_id)
+                override = ("sequence", p_seq)
+            result = self.form_model.predict([full[name] for name in self.form_model.features],
+                                             sequence_probability=override[1] if override else None,
+                                             sequence_mode=self.sequence_model.mode_for(self.exercise_id) if override else None)
         except Exception:  # never let a form failure stop counting
             logging.exception("Form model failed")
             result = dict(label="unknown", explanation="Form modeli çalıştırılamadı.", top_feature=None, unit="repetition")
@@ -123,6 +136,15 @@ class LiveRepCoach:
         s = self.counter.summary()
         return dict(available=True, total=s["total"], correct=s["correct"], incorrect=s["incorrect"],
                     unknown=s["unknown"], partial=0, by_side=s["by_side"], phase=self.counter.phase_progress())
+
+
+def load_sequence_model(root=None):
+    try:
+        path = Path(root or ROOT) / "models/rep_form_d79/form_sequence.json"
+        return SequenceFormModel(path) if path.exists() else None
+    except Exception:
+        logging.exception("Sequence form model could not be loaded; feature model is used alone")
+        return None
 
 
 def load_form_bank(root=None):

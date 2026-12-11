@@ -21,7 +21,7 @@ def main(video, exercise, mode):
             break
         if shot is None and w.pose_frames > 300:
             shot = w.grab(); texts.append(w.analysis_status.text())
-    out = ROOT / "results/live_coach_d79"; out.mkdir(parents=True, exist_ok=True)
+    out = ROOT / (sys.argv[4] if len(sys.argv) > 4 else "results/live_coach_d79"); out.mkdir(parents=True, exist_ok=True)
     name = f"ui_{exercise}_mode{mode}"
     if shot is not None:
         shot.save(str(out / f"{name}_mid.png"))
