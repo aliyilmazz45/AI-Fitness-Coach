@@ -1,5 +1,7 @@
 # Data sources
 
+Development was discontinued on 11 December 2026. This page preserves source provenance and restrictions; it is not a pending download plan. Source access and terms may change.
+
 Only free, directly accessible existing sources are in the project plan. A free platform account is acceptable. No custom camera training collection, paid data or approval-dependent source is required. The application may be tested live without converting those tests into training recordings.
 
 | Source | Official link / DOI | Labels used in the plan |
@@ -43,7 +45,7 @@ Keep source variants distinct: standard and incline push-up are different classe
 
 - Seven: use one archive layout, initially the subject-wise layout; other layouts may contain the same videos.
 - REHAB24: RGB `videos.zip` with `Segmentation.csv`, `Segmentation.txt` and the published joint-name metadata.
-- REHAB26: initially `jointSequences-mediapipe.zip`, `Segmentation.csv`, `Segmentation.txt`, `Error_types.csv` and `joint_names.txt`. The large RGB archive is deferred.
+- REHAB26: initially `jointSequences-mediapipe.zip`, `Segmentation.csv`, `Segmentation.txt`, `Error_types.csv` and `joint_names.txt`. Some later experiments also use locally prepared RGB videos; raw media remain excluded from Git.
 - Sitting: V2 **Folder Structure** classification export is supported. It is a different source from similarly named keypoint-detection datasets. Do not combine two export formats of the same images as independent data.
 
 Place local sources under `data/raw/<source>/archives`, `metadata` and `extracted`. Derived manifests and features also stay local. The repository includes only a public download-plan example and source descriptions, not records or annotations.
@@ -52,6 +54,6 @@ Place local sources under `data/raw/<source>/archives`, `metadata` and `extracte
 
 The initial automated audit covered 1,172 RGB videos, 90 pose arrays and 1,595 posture images. Identical videos with contradictory form/exercise labels were found in Seven; the candidate gate separates all conflicting copies and redundant exact duplicates. All 13 exercises still have source assets.
 
-Some REHAB24 repetition endpoints require index/length clarification. The posture source also has uncertain labels and near-duplicate candidates across its provided splits. Source IDs alone do not resolve participant overlap between the two REHAB datasets. These are open data-quality gates; no final participant-independent split or model accuracy is claimed.
+Some REHAB24 repetition endpoints require index/length clarification. The posture source also has uncertain labels and near-duplicate candidates across its provided splits. Source IDs alone do not resolve participant overlap between the two REHAB datasets. These are unresolved data-quality limits. Development validation metrics are reported in [PUBLIC_STATUS](PUBLIC_STATUS.md); no untouched final-test accuracy or global cross-source participant independence is claimed.
 
 Detailed local records, audit previews and per-participant/per-file manifests are deliberately excluded from this public repository.

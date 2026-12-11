@@ -1,9 +1,9 @@
 # Local data directory
 
-Dataset files are obtained separately and are not included in Git. See [Data sources](../docs/DATA_SOURCES.md).
+Development was discontinued on 11 December 2026; this directory documents the preserved local layout. Dataset files are obtained separately and are not included in Git. See [Data sources](../docs/DATA_SOURCES.md).
 
 - `raw/<source>/`: downloaded archives, source metadata and extracted assets.
-- `interim/`: temporary pose caches and software-test fixtures.
+- `interim/`: pose caches, repetition-unit features, evaluation caches and software-test fixtures.
 - `processed/`: derived model features.
 - `manifests/`: local sample, quality, provenance and split records.
 

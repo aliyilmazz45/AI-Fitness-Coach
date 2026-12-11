@@ -27,7 +27,7 @@
 !/data/README.md
 /models/*
 !/models/README.md
-# D79 small JSON runtime models (no weights/binaries) needed by the app.
+# Small exported JSON runtime model parameters needed by the app (binary checkpoints excluded).
 !/models/rep_form_d79/
 /models/rep_form_d79/*
 !/models/rep_form_d79/form_models.json

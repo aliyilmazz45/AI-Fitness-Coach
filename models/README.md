@@ -1,5 +1,27 @@
-# Modeller V3.0
+# Model artifacts
 
-7 Aralık: hazır pose_landmarker_full.task (float16/1), 9.398.198 bayt indirildi. SHA-256: 5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1. Kaynak Google storage mediapipe-models; tam URL ve yerel hash pose_model_manifest.json içinde. Hazır pose egzersiz sınıflandırıcı değildir. Eğitilmiş egzersiz/form checkpoint yok.
+Development stopped on 11 December 2026. The final live prototype uses the following small exported JSON artifacts, included in Git:
 
-Gelecekte egzersiz modelleri scope_version=3.0, class_schema_version=3 ve num_exercise_classes=13 ile kaynak/weight lisansı, SHA-256, feature schema ve validation seçimini taşımalı. Eğitim verisi hazır kaynaklardan; yeni özel kayıt yok. Ağırlıklar Git dışında. İndirme komutu: python scripts/download_pose_model.py.
+| File | Purpose |
+| --- | --- |
+| `live_recognition_d79/model.json` | TRAIN-only 13-class window recognizer; multinomial logistic regression |
+| `rep_form_d79/form_models.json` | Exercise-specific feature models: logistic regression / gradient boosting |
+| `rep_form_d79/form_sequence.json` | Three-member temporal 1D-CNN ensemble; enabled for E10 |
+
+The directory names retain D79 for compatibility; the form exports include later D80 changes. JSON files contain trained model parameters, including CNN weights. Their format does not make them untrained configuration files.
+
+## Pretrained pose dependency
+
+Download MediaPipe Full separately:
+
+```powershell
+.venv\Scripts\python.exe scripts/download_pose_model.py
+```
+
+This supplies `pose_landmarker_full.task`. Pose estimation is pretrained; it does not itself classify the 13 exercises or judge exercise form. MediaPipe binaries and historical PyTorch checkpoints are excluded from Git.
+
+## Evaluation boundaries
+
+The recognizer was trained on TRAIN only. Final exported form models were refit using TRAIN+validation; independent form results come from saved evaluation predictions, not a fresh validation replay with those exported weights. Seven Fitness form models use set/video labels; REHAB models use repetition units. E12 form has a 30-90 degree view requirement.
+
+Runtime inference needs NumPy rather than PyTorch/scikit-learn. Research training uses a separate compatible environment. Model/data use remains subject to upstream terms; see [data sources](../docs/DATA_SOURCES.md) and [final status](../docs/PUBLIC_STATUS.md).
