@@ -27,6 +27,13 @@
 !/data/README.md
 /models/*
 !/models/README.md
+# D79 small JSON runtime models (no weights/binaries) needed by the app.
+!/models/rep_form_d79/
+/models/rep_form_d79/*
+!/models/rep_form_d79/form_models.json
+!/models/live_recognition_d79/
+/models/live_recognition_d79/*
+!/models/live_recognition_d79/model.json
 /assets/*
 !/assets/ghosts/
 /assets/ghosts/*

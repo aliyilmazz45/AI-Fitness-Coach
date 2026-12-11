@@ -8,7 +8,11 @@ ROOT=Path(__file__).resolve().parents[1]
 ROOT_FILES={".gitignore",".gitattributes","README.md","Baslat.cmd","requirements.txt",
             "requirements-runtime.txt","requirements-runtime-lock.txt"}
 SPECIAL={"docs/DEVELOPMENT.md","docs/DATA_SOURCES.md","data/README.md",
-         "models/README.md","assets/ghosts/README.md","tests/test_cases.csv"}
+         "models/README.md","assets/ghosts/README.md","tests/test_cases.csv",
+         "models/rep_form_d79/form_models.json","models/live_recognition_d79/model.json"}
+# Exported JSON runtime models are larger than ordinary public text.
+LARGE_TEXT_LIMITS={"models/rep_form_d79/form_models.json":1_000_000,
+                   "models/live_recognition_d79/model.json":1_000_000}
 RULES={
     "credential_token":r"(?:github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{24,})",
     "private_key":r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----",
@@ -37,7 +41,7 @@ def main():
         if not allowed(path): failures.append({"path":path,"reason":"outside_public_allowlist"}); continue
         data=subprocess.check_output(["git","show",":"+path],cwd=ROOT)
         total+=len(data)
-        if len(data)>300000: failures.append({"path":path,"reason":"unexpectedly_large_public_text"})
+        if len(data)>LARGE_TEXT_LIMITS.get(path,300000): failures.append({"path":path,"reason":"unexpectedly_large_public_text"})
         try: text=data.decode("utf-8-sig")
         except UnicodeError:
             failures.append({"path":path,"reason":"binary_or_non_utf8_content"}); continue
