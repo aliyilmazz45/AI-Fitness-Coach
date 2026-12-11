@@ -1,0 +1,126 @@
+{
+  "schema": "form_view_requirements_v1",
+  "decision": "D81",
+  "created_utc": "2026-12-11T03:37:51.574801+00:00",
+  "yaw_definition": "0 = facing the camera, 90 = profile (form_features view_yaw)",
+  "selection": "TRAIN-only OOF; see results/view_requirements_d81/summary.json",
+  "rule": "form is unmeasurable when the mean yaw of the repetition (set: frames so far) is outside allowed_yaw_deg",
+  "exercises": {
+    "E01": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null,
+      "rejected_train_interval": [
+        15,
+        90
+      ]
+    },
+    "E02": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E03": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E04": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E05": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null,
+      "rejected_train_interval": [
+        30,
+        75
+      ]
+    },
+    "E06": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null,
+      "rejected_train_interval": [
+        0,
+        45
+      ]
+    },
+    "E07": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E08": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E09": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E10": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E11": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    },
+    "E12": {
+      "allowed_yaw_deg": [
+        30,
+        90
+      ],
+      "restricted": true,
+      "guidance": "kameraya yan ya da çapraz dur"
+    },
+    "E13": {
+      "allowed_yaw_deg": [
+        0,
+        90
+      ],
+      "restricted": false,
+      "guidance": null
+    }
+  }
+}

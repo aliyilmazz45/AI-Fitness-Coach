@@ -22,7 +22,9 @@ D79 kontrolünde bu bilgisayarda Kamera 0 açıldı (DirectShow, 640×480). Aç�
 
 Doğrulama durumu: E01, E08–E13 sayacı kaynak tekrar etiketleriyle doğrulandı; E02–E07 sayacı çalışır ama kaynakta tekrar sayısı olmadığından doğrulanamadı. E02–E07 formu set (video) düzeyinde değerlendirilir. Ayrıntılı sonuçlar: [D79_RESULTS](D79_RESULTS.md).
 
-**D80 güncellemesi:** Form artık omuz kaldırma, başı yana eğme, kolu öne/yana kaçırma, topuk kalkması ve gövde dönmesi gibi hataları da ölçer. E13 (omuz ekstansiyonu) sayımı kolun gövdeye göre öne/arkaya açısıyla yapılır. Kadraj hazır olduktan sonraki ilk tekrar artık kaybolmaz. En iyi sonuç için egzersiz yapan kol/bacak kameraya dönük olmalı (önden tam karşıdan değil, hafif çapraz durmak çoğu harekette daha iyi ölçülür). Sonuçlar: [D80_RESULTS](D80_RESULTS.md).
+**D80 güncellemesi:** Form artık omuz kaldırma, başı yana eğme, kolu öne/yana kaçırma, topuk kalkması ve gövde dönmesi gibi hataları da ölçer. E13 (omuz ekstansiyonu) sayımı kolun gövdeye göre öne/arkaya açısıyla yapılır. Kadraj hazır olduktan sonraki ilk tekrar artık kaybolmaz. En iyi sonuç için egzersiz yapan kol/bacak kameraya dönük olmalı (önden tam karşıdan değil, hafif çapraz durmak çoğu harekette daha iyi ölçülür).
+
+**D81 güncellemesi:** E12 (V-W kol egzersizi) formu yalnız vücut kameraya yandan ya da çapraz (yaklaşık 30–90°) dönükken değerlendirilir; tam önden çekimde tekrar sayılmaya devam eder ama formu "belirsiz" gösterilir ve hazırlık ekranı ve Ghost rehberi çapraz duruşu gösterir. Diğer hareketlerde açı kısıtı yoktur.
 
 ## Oturma duruşu
 

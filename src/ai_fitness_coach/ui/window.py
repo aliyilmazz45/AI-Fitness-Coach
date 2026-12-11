@@ -23,6 +23,7 @@ from ai_fitness_coach.analysis.form_feedback import unknown_feedback
 from ai_fitness_coach.analysis.preparation import PreparationFlow
 from ai_fitness_coach.ui.ghost import load_ghost, draw_ghost
 from ai_fitness_coach.analysis.job_health import background_status
+from ai_fitness_coach.analysis.live_coach import load_view_requirements
 
 # Simple pose-only display; no additional face/hand models or quality controls.
 
@@ -197,6 +198,12 @@ class CoachWindow(QMainWindow):
         profile = self.profiles[self.exercises.currentData()]
         views = {'front':'önden','side':'yandan','diagonal':'çapraz'}
         view_text = ' / '.join(views[v] for v in profile['recommended_views'])
+        if not hasattr(self, 'view_requirements'):
+            self.view_requirements = load_view_requirements(self.root)
+        requirement = self.view_requirements.get(profile['id'], {})
+        if requirement.get('restricted'):  # D81: data-selected angle where form is measurable
+            lo, hi = requirement['allowed_yaw_deg']
+            view_text = f"{requirement['guidance']} ({lo}–{hi}°; başka açıda form ölçülemedi sayılır)"
         if state.phase == 'ready':
             message = 'Hazır • Gerekli eklemler görünüyor. Canlı iskelet açık; sayım ve tekrar formu aktif.'
         elif state.phase == 'countdown':

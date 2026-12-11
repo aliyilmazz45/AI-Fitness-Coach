@@ -52,7 +52,8 @@ def highlight_for(feature_name):
 
 
 class LiveRepCoach:
-    def __init__(self, exercise_id, *, settings=None, form_bank=None, root=None, sequence_model=None):
+    def __init__(self, exercise_id, *, settings=None, form_bank=None, root=None, sequence_model=None,
+                 view_requirements=None):
         self.exercise_id = exercise_id
         if settings is None:
             settings, _ = load_counter_settings(root)
@@ -63,6 +64,9 @@ class LiveRepCoach:
                                                  and self.form_model.unit == "repetition"
                                                  and sequence_model.mode_for(exercise_id) != "features") else None
         self.buffer = deque()
+        req = (view_requirements if view_requirements is not None else load_view_requirements(root)).get(exercise_id, {})
+        self.allowed_yaw = tuple(req["allowed_yaw_deg"]) if req.get("restricted") else None
+        self.view_guidance = req.get("guidance") if req.get("restricted") else None
         self.set_start_s = None
         self.feedback = None
         self.last_t = None
@@ -106,6 +110,16 @@ class LiveRepCoach:
             event.form, event.form_reason = "unknown", "Tekrar boyunca yeterli ölçüm yok."
             self.feedback = self._message(event, None)
             return
+        if self.allowed_yaw is not None:
+            yaw = seg[:, VIEW_YAW_COLUMN]
+            yaw = yaw[np.isfinite(yaw)]
+            lo, hi = self.allowed_yaw
+            if len(yaw) == 0 or not lo <= float(np.mean(yaw)) <= hi:
+                event.form = "unknown"
+                event.form_reason = f"Kamera açısı bu hareketin formu için uygun değil; {self.view_guidance}."
+                self.feedback = self._message(event, None)
+                self.feedback["reason"] = "view_unmeasurable"
+                return
         full = dict(zip(REP_FEATURES, summarize(seg, self.exercise_id, event.completed_s - event.started_s)))
         try:
             override = None
@@ -136,6 +150,22 @@ class LiveRepCoach:
         s = self.counter.summary()
         return dict(available=True, total=s["total"], correct=s["correct"], incorrect=s["incorrect"],
                     unknown=s["unknown"], partial=0, by_side=s["by_side"], phase=self.counter.phase_progress())
+
+
+VIEW_YAW_COLUMN = FORM_SIGNALS.index("view_yaw")
+
+
+def load_view_requirements(root=None):
+    """D81 per-exercise camera-angle requirement for form (configs/form_view_requirements.json)."""
+    try:
+        path = Path(root or ROOT) / "configs/form_view_requirements.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("schema") != "form_view_requirements_v1":
+            raise ValueError("Unsupported view requirement config")
+        return data["exercises"]
+    except Exception:
+        logging.exception("View requirements could not be loaded; form is assessed from every view")
+        return {}
 
 
 def load_sequence_model(root=None):

@@ -1120,7 +1120,8 @@
         "right_hip"
       ],
       "recommended_views": [
-        "front"
+        "diagonal",
+        "side"
       ],
       "visibility_policy": "bilateral",
       "phase_signal": "elbow_angle_and_arm_height",
@@ -1202,7 +1203,7 @@
         ]
       },
       "ghost_reference_status": "provisional_local_source_correct_static_guide",
-      "setup_instruction_tr": "İki kolun V konumunda başla; iki omuz, dirsek ve bileğin bütünüyle görünsün."
+      "setup_instruction_tr": "Kameraya çapraz ya da yandan dur (yaklaşık 30–90°); iki kolun V konumunda başla; iki omuz, dirsek ve bileğin bütünüyle görünsün."
     },
     {
       "required_landmarks": [

@@ -104,6 +104,32 @@ class SignalAndFormTests(unittest.TestCase):
                 t += 1 / 30
         self.assertEqual(len(events), 3)
 
+    def test_view_requirement_marks_form_unmeasurable_outside_allowed_angle(self):
+        req = {"E12": {"allowed_yaw_deg": [30, 90], "restricted": True, "guidance": "kameraya yan ya da çapraz dur"}}
+        coach = LiveRepCoach("E12", form_bank=load_form_bank(ROOT), root=ROOT, view_requirements=req)
+        self.assertEqual(coach.view_guidance, "kameraya yan ya da çapraz dur")
+        t = 0.0
+        for _ in range(4):  # frontal person (yaw ~0) bending/straightening the elbows
+            for b in np.r_[np.linspace(0, 1.3, 30), np.linspace(1.3, 0, 30)]:
+                w = self.pose(0.0)
+                w[15, :3] = w[13, :3] + [0.0, -0.25 * math.sin(b), -0.25 * math.cos(b)]
+                w[16, :3] = w[14, :3] + [0.0, -0.25 * math.sin(b), -0.25 * math.cos(b)]
+                coach.update(w, t); t += 1 / 30
+        events = coach.counter.events
+        self.assertGreater(len(events), 0)
+        self.assertTrue(all(e.form == "unknown" for e in events))
+        self.assertEqual(coach.feedback["reason"], "view_unmeasurable")
+        s = coach.summary()
+        self.assertEqual(s["total"], s["correct"] + s["incorrect"] + s["unknown"])
+
+    def test_view_requirement_config_covers_13_exercises(self):
+        from ai_fitness_coach.analysis.live_coach import load_view_requirements
+        req = load_view_requirements(ROOT)
+        self.assertEqual(sorted(req), sorted(SPECS))
+        for r in req.values():
+            lo, hi = r["allowed_yaw_deg"]
+            self.assertTrue(0 <= lo < hi <= 90)
+
     def test_form_bank_covers_13_exercises_and_returns_known_labels(self):
         bank = load_form_bank(ROOT)
         self.assertIsNotNone(bank)

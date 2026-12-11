@@ -8,7 +8,7 @@ from ai_fitness_coach.analysis.counter_profiles import load_counter_profiles,bui
 from ai_fitness_coach.analysis.motion_signals import MotionSignalExtractor,ComponentRange,project_bilateral_phase
 from ai_fitness_coach.analysis.posture import PostureMonitor,load_posture_classifier
 from ai_fitness_coach.analysis.form_feedback import FormFeedbackMonitor,unknown_feedback
-from ai_fitness_coach.analysis.live_coach import LiveRepCoach,load_counter_settings,load_form_bank,load_sequence_model
+from ai_fitness_coach.analysis.live_coach import LiveRepCoach,load_counter_settings,load_form_bank,load_sequence_model,load_view_requirements
 from ai_fitness_coach.analysis.live_recognition import LiveRecognizer,WindowRecognizer
 
 # D79 offline validation status shown to the user (results/rep_counter_d79, results/rep_form_d79).
@@ -43,6 +43,7 @@ class AnalysisSession:
         self.counter_settings,_=load_counter_settings(self.root)
         self.form_bank=load_form_bank(self.root)
         self.sequence_model=load_sequence_model(self.root)
+        self.view_requirements=load_view_requirements(self.root)
         self.recognizer=None;self.auto_coaches={};self.auto_exercise=None
         try:
             self.recognition_model=WindowRecognizer(self.root/'models/live_recognition_d79/model.json')
@@ -61,7 +62,7 @@ class AnalysisSession:
             if self.registry['profiles'][exercise_id]['enabled']:
                 self.counter=build_counter_session(self.registry,exercise_id)
             # D79: self-calibrating counter + per-repetition form replaces the closed D78 profiles.
-            self.coach=LiveRepCoach(exercise_id,settings=self.counter_settings,form_bank=self.form_bank,root=self.root,sequence_model=self.sequence_model)
+            self.coach=LiveRepCoach(exercise_id,settings=self.counter_settings,form_bank=self.form_bank,root=self.root,sequence_model=self.sequence_model,view_requirements=self.view_requirements)
         elif mode==1:
             self.recognizer=LiveRecognizer(self.recognition_model) if self.recognition_model is not None else None
             self.auto_coaches={};self.auto_exercise=None
@@ -133,6 +134,7 @@ class AnalysisSession:
                         ('Sayaç kaynak tekrar etiketleriyle doğrulandı.' if validated else
                          'Bu hareket için kaynakta tekrar sayısı etiketi yok; sayım doğrulanmamış.')
                         if self.counting_armed else 'Kadraj ve Ghost hazırlığı aktif. Hazır olunca sayım başlar.')
+                if self.coach.view_guidance:notice+=f' Form için {self.coach.view_guidance}.'
             elif self.counter is None:
                 counter=dict(available=False,total=0,correct=0,incorrect=0,unknown=0,partial=0)
                 notice='Kadraj ve Ghost hazırlığı aktif. Bu hareketin sayım/form doğrulaması sürüyor.'
@@ -159,7 +161,7 @@ class AnalysisSession:
             if eid!=self.auto_exercise:
                 if self.auto_exercise in self.auto_coaches:self.auto_coaches[self.auto_exercise].interrupt()
                 self.auto_exercise=eid
-                self.auto_coaches.setdefault(eid,LiveRepCoach(eid,settings=self.counter_settings,form_bank=self.form_bank,root=self.root,sequence_model=self.sequence_model))
+                self.auto_coaches.setdefault(eid,LiveRepCoach(eid,settings=self.counter_settings,form_bank=self.form_bank,root=self.root,sequence_model=self.sequence_model,view_requirements=self.view_requirements))
         coach=self.auto_coaches.get(self.auto_exercise)
         if coach is not None:
             if measurement_allowed and world is not None and state['label'] in {'recognized','stabilizing'}:coach.update(world,now_s)
