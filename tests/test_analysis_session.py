@@ -46,12 +46,15 @@ class AnalysisSessionTests(unittest.TestCase):
         final=s.finish();self.assertFalse(final.preparation.measurement_allowed)
         self.assertEqual(final.counter['total'],1)
 
-    def test_real_registry_keeps_all_unvalidated_counters_closed(self):
+    def test_real_registry_stays_closed_and_d79_counter_starts_at_zero(self):
+        # D79: the frozen D78 threshold registry stays closed; the self-calibrating
+        # counter is available for all 13 exercises and never counts without motion.
         s=self.session()
         for i in range(1,14):
             s.configure(0,f'E{i:02d}',i)
             r=s.update(self.image(),world_pose(0),0,(640,480),world_valid=True)
-            self.assertFalse(r.counter['available']);self.assertEqual(r.counter['total'],0)
+            self.assertIsNone(s.counter);self.assertIsNotNone(s.coach)
+            self.assertTrue(r.counter['available']);self.assertEqual(r.counter['total'],0)
 
     def test_context_change_clock_loss_and_framing_interrupt_do_not_join_cycles(self):
         for cause in ['context','clock','framing']:
@@ -69,7 +72,8 @@ class AnalysisSessionTests(unittest.TestCase):
         self.assertIsNone(r.counter);self.assertEqual(r.posture['durations']['unmeasurable'],.25)
         self.assertEqual(s.finish().posture['durations']['unmeasurable'],.25)
         s.configure(1,'E10',3);r=s.update(None,None,.3,(640,480))
-        self.assertIsNone(r.posture);self.assertIsNone(r.counter)
+        self.assertIsNone(r.posture)
+        self.assertTrue(r.counter is None or r.counter['total']==0)  # D79 auto mode: nothing recognised yet
         s.configure(2,'E10',4);r=s.update(None,None,.4,(640,480))
         self.assertEqual(sum(r.posture['durations'].values()),0)
 

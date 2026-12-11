@@ -21,7 +21,7 @@ from ai_fitness_coach.capture.worker import FramePacket
 
 
 class FormSessionIntegrationTests(unittest.TestCase):
-    def test_fixture_form_reaches_completed_cycles_and_real_registry_remains_closed(self):
+    def test_fixture_form_reaches_completed_cycles_and_legacy_registry_remains_closed(self):
         helper=test_analysis_session.AnalysisSessionTests()
         for label in ['correct','incorrect','unknown']:
             s=helper.session(enabled=True);p=FixtureProvider();p.labels['right']=label
@@ -35,7 +35,8 @@ class FormSessionIntegrationTests(unittest.TestCase):
             self.assertFalse(final.form['highlight_joints'])
         s=helper.session();p=FixtureProvider();s.form_monitor=FormFeedbackMonitor(p,stability_s=0)
         r,_=helper.feed(s,[0]*12)
-        self.assertFalse(r.counter['available']);self.assertEqual(r.counter['total'],0)
+        self.assertIsNone(s.counter)  # legacy D78 registry stays closed
+        self.assertTrue(r.counter['available']);self.assertEqual(r.counter['total'],0)  # D79 counter, no motion
 
     def test_context_and_source_clock_reset_clear_form_evidence(self):
         helper=test_analysis_session.AnalysisSessionTests();s=helper.session(enabled=True)

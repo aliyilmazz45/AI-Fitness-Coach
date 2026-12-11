@@ -64,7 +64,7 @@ class CoachWindow(QMainWindow):
         layout.addWidget(QLabel("13 egzersiz + oturma duruşu • Yerel kamera ve pose analizi"))
         controls = QHBoxLayout()
         self.mode = QComboBox()
-        self.mode.addItems(["Manuel egzersiz", "Otomatik tanıma · canlı kabul bekleniyor", "Oturma duruşu · deneysel"])
+        self.mode.addItems(["Manuel egzersiz", "Otomatik tanıma (canlı)", "Oturma duruşu · deneysel"])
         self.exercises = QComboBox()
         catalog = json.loads((root / "configs/exercises.json").read_text(encoding="utf-8"))
         self.profiles = {ex['id']:ex for ex in catalog['exercises']}
@@ -109,7 +109,7 @@ class CoachWindow(QMainWindow):
         layout.addWidget(self.preview, 1)
         self.status = QLabel("Hazır • Kamera kaydı yapılmaz.")
         self.metrics = QLabel("Pose: — | Gecikme: — | İşlenen görüntü: —")
-        self.pending = QLabel("Canlı form ve sayaç doğrulaması bekleniyor; hazır kaynak videoları ayrıca analiz edilir.")
+        self.pending = QLabel("Egzersizi seç veya otomatik tanımayı aç; kadraj hazır olunca sayım ve form değerlendirmesi başlar.")
         self.guidance = QLabel()
         self.guidance.setWordWrap(True)
         layout.addWidget(self.guidance)
@@ -135,7 +135,7 @@ class CoachWindow(QMainWindow):
         self.background_timer.timeout.connect(self.refresh_background_status)
         self.background_timer.start(3000)
         self.refresh_background_status()
-        self.pending.setText('Kadraj ve Ghost hazırlığı aktif. Canlı form ve sayaç doğrulaması bekleniyor.')
+        self.pending.setText('Kadraj ve Ghost hazırlığı aktif. Hazır olunca tam çevrim sayımı ve tekrar formu başlar.')
         self.mode.currentIndexChanged.connect(self.reset_preparation)
         self.exercises.currentIndexChanged.connect(self.reset_preparation)
         self.reset_preparation()
@@ -183,7 +183,7 @@ class CoachWindow(QMainWindow):
             self.pending.setText('Canlı otomatik tanıma doğrulanmayı bekliyor; kaynak video sonucu kayıt sonunda gösterilir.' if self.mode.currentIndex()==1
                                  else 'Oturma geometrisi ve süre takibi hazırlanıyor…')
             return
-        self.pending.setText('Kadraj ve Ghost hazırlığı aktif. Canlı form ve sayaç doğrulaması bekleniyor.')
+        self.pending.setText('Kadraj ve Ghost hazırlığı aktif. Hazır olunca tam çevrim sayımı ve tekrar formu başlar.')
         profile = self.profiles[self.exercises.currentData()]
         self.preparation = PreparationFlow(profile, self.runtime['ready_stability_s'], self.runtime['countdown_s'])
         try:
@@ -198,7 +198,7 @@ class CoachWindow(QMainWindow):
         views = {'front':'önden','side':'yandan','diagonal':'çapraz'}
         view_text = ' / '.join(views[v] for v in profile['recommended_views'])
         if state.phase == 'ready':
-            message = 'Hazır • Gerekli eklemler görünüyor. Canlı iskelet açık; form modeli bekleniyor.'
+            message = 'Hazır • Gerekli eklemler görünüyor. Canlı iskelet açık; sayım ve tekrar formu aktif.'
         elif state.phase == 'countdown':
             message = f'Hazırlan: {state.countdown} • Kadrajı koru.'
         elif state.phase == 'stabilizing':

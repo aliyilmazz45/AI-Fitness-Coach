@@ -1,0 +1,19 @@
+{
+  "schema": "adaptive_counter_config_v1",
+  "decision": "D79",
+  "status": "validated_offline_on_REHAB24_REHAB26_validation_for_E01_E08_E09_E10_E11_E12_E13; E02_E07_no_repetition_ground_truth",
+  "selected_on": "TRAIN recordings only (results/rep_counter_d79/summary.json)",
+  "settings": {
+    "visibility_threshold": 0.0,
+    "low_fraction": 0.25,
+    "high_fraction": 0.75,
+    "envelope_decay_per_s": 0.2,
+    "amplitude_scale": 0.5,
+    "smoothing_tau_s": 0.25,
+    "min_rep_s": 0.5,
+    "max_rep_s": 20.0,
+    "max_gap_s": 0.5,
+    "active_side_ratio": 0.6,
+    "merge_window_s": 0.6
+  }
+}

@@ -8,6 +8,11 @@ from ai_fitness_coach.analysis.counter_profiles import load_counter_profiles,bui
 from ai_fitness_coach.analysis.motion_signals import MotionSignalExtractor,ComponentRange,project_bilateral_phase
 from ai_fitness_coach.analysis.posture import PostureMonitor,load_posture_classifier
 from ai_fitness_coach.analysis.form_feedback import FormFeedbackMonitor,unknown_feedback
+from ai_fitness_coach.analysis.live_coach import LiveRepCoach,load_counter_settings,load_form_bank
+from ai_fitness_coach.analysis.live_recognition import LiveRecognizer,WindowRecognizer
+
+# D79 offline validation status shown to the user (results/rep_counter_d79, results/rep_form_d79).
+COUNT_GT_EXERCISES={'E01','E08','E09','E10','E11','E12','E13'}
 
 
 @dataclass(frozen=True)
@@ -34,18 +39,31 @@ class AnalysisSession:
         self.extractor=MotionSignalExtractor(catalog['exercises'])
         self.posture_classifier=posture_classifier if posture_classifier is not None else load_posture_classifier(root,pose_model_path)
         self.mode=None;self.revision=None;self.exercise_id=None;self.last=None
-        self.preparation=None;self.counter=None;self.posture=None
+        self.preparation=None;self.counter=None;self.posture=None;self.coach=None
+        self.counter_settings,_=load_counter_settings(self.root)
+        self.form_bank=load_form_bank(self.root)
+        self.recognizer=None;self.auto_coaches={};self.auto_exercise=None
+        try:
+            self.recognition_model=WindowRecognizer(self.root/'models/live_recognition_d79/model.json')
+        except Exception:
+            self.recognition_model=None
 
     def configure(self,mode,exercise_id,revision):
         if mode not in {0,1,2} or exercise_id not in self.profiles:raise ValueError('Invalid analysis context')
         if (mode,exercise_id,revision)==(self.mode,self.exercise_id,self.revision):return
         self.mode,self.exercise_id,self.revision=mode,exercise_id,revision
-        self.preparation=None;self.counter=None;self.posture=None;self.last=None
+        self.preparation=None;self.counter=None;self.posture=None;self.last=None;self.coach=None
+        self.counting_armed=False
         self.form_monitor.reset()
         if mode==0:
             self.preparation=PreparationFlow(self.profiles[exercise_id],self.runtime['ready_stability_s'],self.runtime['countdown_s'])
             if self.registry['profiles'][exercise_id]['enabled']:
                 self.counter=build_counter_session(self.registry,exercise_id)
+            # D79: self-calibrating counter + per-repetition form replaces the closed D78 profiles.
+            self.coach=LiveRepCoach(exercise_id,settings=self.counter_settings,form_bank=self.form_bank,root=self.root)
+        elif mode==1:
+            self.recognizer=LiveRecognizer(self.recognition_model) if self.recognition_model is not None else None
+            self.auto_coaches={};self.auto_exercise=None
         elif mode==2:
             p=self.posture_settings
             self.posture=PostureMonitor(self.posture_classifier,stable_s=p['stable_s_candidate'],
@@ -79,6 +97,7 @@ class AnalysisSession:
                     if engine.last_time is not None:engine.interrupt(engine.last_time,'invalid_source_clock')
                     else:engine.clear_phase()
                 self.counter.active_side=None
+            if self.coach:self.coach.interrupt()
             if self.posture:
                 self.posture.state='unmeasurable';self.posture.candidate=None;self.posture.since=None
                 self.posture.bad_since=None;self.posture.filtered=None;self.posture.last_center=None
@@ -94,7 +113,26 @@ class AnalysisSession:
                 channels=self.registry['profiles'][self.exercise_id]['channels'],measurement_allowed=allowed,
                 reset_measurements=prep.reset_measurements,
                 visibility=self.profiles[self.exercise_id]['visibility_threshold_candidate'])
-            if self.counter is None:
+            if self.coach is not None and self.counter is None:
+                # D79: preparation (Ghost/framing/countdown) arms counting once; afterwards a
+                # temporary framing pause must not drop repetitions. The counter keeps its own
+                # visibility/gap checks, so missing pose still breaks the cycle (no invented reps).
+                if allowed:self.counting_armed=True
+                # Strict 0.7-visibility framing resets are for the Ghost gate; only a lost person,
+                # a frame gap or a position jump (possible identity switch) breaks the cycle here.
+                if (self.counting_armed and measurement_allowed and world is not None
+                        and prep.reason not in {'no_person','frame_gap','position_jump'}):
+                    self.coach.update(world,now_s)
+                else:
+                    self.coach.interrupt()
+                counter=self.coach.summary()
+                if self.coach.feedback is not None:form=self.coach.feedback
+                validated=self.exercise_id in COUNT_GT_EXERCISES
+                notice=('Tam çevrim sayımı aktif (kişiye uyarlanan aralık). '+
+                        ('Sayaç kaynak tekrar etiketleriyle doğrulandı.' if validated else
+                         'Bu hareket için kaynakta tekrar sayısı etiketi yok; sayım doğrulanmamış.')
+                        if self.counting_armed else 'Kadraj ve Ghost hazırlığı aktif. Hazır olunca sayım başlar.')
+            elif self.counter is None:
                 counter=dict(available=False,total=0,correct=0,incorrect=0,unknown=0,partial=0)
                 notice='Kadraj ve Ghost hazırlığı aktif. Bu hareketin sayım/form doğrulaması sürüyor.'
             else:
@@ -107,9 +145,41 @@ class AnalysisSession:
             posture=self.posture.update(image,now_s,image_size,paused=not measurement_allowed)
             notice=('Oturma geometrisi deneysel; kişi bağımsız ve tıbbi doğruluk doğrulanmadı.'
                     if self.posture_classifier else 'Oturma süre takibi aktif; duruş kararı kalibrasyon doğrulamasını bekliyor.')
+        elif self.mode==1 and self.recognizer is not None:
+            counter,notice,form=self._auto_update(image,world,now_s,measurement_allowed)
         else:notice='Canlı otomatik tanıma doğrulanmayı bekliyor; kaynak video sonucu kayıt sonunda gösterilir.'
         snapshot=AnalysisSnapshot(self.revision,self.mode,self.exercise_id,prep,counter,posture,notice,form)
         self.last=snapshot;return snapshot
+
+    def _auto_update(self,image,world,now_s,measurement_allowed):
+        state=self.recognizer.update(world if measurement_allowed else None,now_s)
+        if state['label']=='recognized':
+            eid=state['exercise_id']
+            if eid!=self.auto_exercise:
+                if self.auto_exercise in self.auto_coaches:self.auto_coaches[self.auto_exercise].interrupt()
+                self.auto_exercise=eid
+                self.auto_coaches.setdefault(eid,LiveRepCoach(eid,settings=self.counter_settings,form_bank=self.form_bank,root=self.root))
+        coach=self.auto_coaches.get(self.auto_exercise)
+        if coach is not None:
+            if measurement_allowed and world is not None and state['label'] in {'recognized','stabilizing'}:coach.update(world,now_s)
+            else:coach.interrupt()
+        name=lambda e:self.profiles[e].get('turkish_name') or self.profiles[e]['name']
+        if state['label']=='recognized':
+            notice=f"Otomatik tanıma: {name(state['exercise_id'])} (%{100*state['probability']:.0f}) • tam çevrim sayımı aktif."
+        elif state['label']=='stabilizing':
+            notice=f"Hareket tanınıyor: {name(state['candidate'])} (%{100*state['probability']:.0f}) • kararlılık bekleniyor."
+        elif state['label']=='rest':
+            notice='Dinlenme / egzersiz hareketi yok • sayım beklemede.'
+        else:
+            notice='Bilinmeyen hareket veya yetersiz görünürlük • sayım yapılmıyor.'
+        if coach is None:
+            counter=dict(available=True,total=0,correct=0,incorrect=0,unknown=0,partial=0)
+        else:
+            counter=dict(coach.summary(),exercise_id=self.auto_exercise)
+        form=coach.feedback if coach is not None and coach.feedback is not None else None
+        totals={e:c.summary()['total'] for e,c in self.auto_coaches.items() if c.summary()['total']}
+        if len(totals)>1:notice+=' Önceki: '+', '.join(f"{e} {n}" for e,n in totals.items() if e!=self.auto_exercise)
+        return counter,notice,form
 
     def finish(self):
         if self.last is None:return None
@@ -120,6 +190,11 @@ class AnalysisSession:
             for engine in self.counter.engines.values():
                 if engine.last_time is not None:engine.interrupt(engine.last_time,'source_ended')
             counter=dict(available=True,**self.counter.summary())
+        elif self.coach:
+            self.coach.interrupt()
+            counter=self.coach.summary()
+        elif self.auto_coaches and self.auto_exercise in self.auto_coaches:
+            counter=dict(self.auto_coaches[self.auto_exercise].summary(),exercise_id=self.auto_exercise)
         if self.posture:
             self.posture.state='paused';self.posture.bad_since=None
             posture=self.posture.snapshot()
