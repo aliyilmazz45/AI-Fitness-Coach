@@ -31,7 +31,7 @@ class PreparationUITests(unittest.TestCase):
     def setUpClass(cls):cls.app=QApplication.instance() or QApplication([])
 
     def test_ghost_hides_but_live_skeleton_remains_and_loss_pauses(self):
-        window=CoachWindow(ROOT,ROOT/'models/not_loaded_in_this_test.task')
+        window=CoachWindow(ROOT,ROOT/'models/not_loaded_in_this_test.task');window.mode.setCurrentIndex(0)
         stub=StubWorker()
         try:
             window.runtime['ready_stability_s']=0.1;window.runtime['countdown_s']=0.2
@@ -67,7 +67,7 @@ class PreparationUITests(unittest.TestCase):
             window.worker=None;window.close()
 
     def test_no_new_packets_and_stop_remove_measurement_readiness(self):
-        window=CoachWindow(ROOT,ROOT/'models/not_loaded_in_this_test.task')
+        window=CoachWindow(ROOT,ROOT/'models/not_loaded_in_this_test.task');window.mode.setCurrentIndex(0)
         stub=StubWorker();window.worker=stub
         try:
             window.preparation.stability_s=0;window.preparation.countdown_s=0

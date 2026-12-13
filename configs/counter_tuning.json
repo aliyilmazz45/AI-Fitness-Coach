@@ -1,0 +1,14 @@
+{
+  "schema": "counter_tuning_d83_v1",
+  "enabled": true,
+  "exercise_overrides": {},
+  "manual_overrides": {
+    "E08": {
+      "amplitude_scale": 0.5,
+      "smoothing_tau_s": 0.4
+    }
+  },
+  "selection": "TRAIN-only 9-setting grid; E08 manual validation improves MAE, relative error and F1. Automatic changes rejected as too small with worse within-one rate.",
+  "closed_test_used": false,
+  "validation_used_for_acceptance": true
+}

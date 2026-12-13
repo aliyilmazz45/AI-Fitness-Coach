@@ -16,9 +16,10 @@ def main():
     parser.add_argument("--model", type=Path, default=ROOT / "models/pose_landmarker_full.task")
     parser.add_argument("--smoke-seconds", type=float, default=0)
     parser.add_argument("--report", type=Path)
+    parser.add_argument('--screenshot', type=Path, help='Save the latest live UI image during existing-video replay')
     parser.add_argument('--exercise',choices=[f'E{i:02d}' for i in range(1,14)],default='E01')
     parser.add_argument('--quit-after-video',action='store_true',help='Close after natural video EOF and source model completion')
-    parser.add_argument("--mode",choices=['manual','automatic','posture'],default='manual',
+    parser.add_argument("--mode",choices=['manual','automatic'],default='automatic',
                         help='Initial application mode; no camera recording')
     args = parser.parse_args()
     if args.video and args.camera is not None:
@@ -33,6 +34,14 @@ def main():
     window.mode.setCurrentIndex(['manual','automatic','posture'].index(args.mode))
     window.exercises.setCurrentIndex(int(args.exercise[1:])-1)
     window.show()
+    if args.screenshot:
+        args.screenshot.parent.mkdir(parents=True, exist_ok=True)
+        shot_timer = QTimer(window)
+        def save_live_image():
+            if window.worker is not None and window.pose_frames > 0:
+                window.grab().save(str(args.screenshot))
+        shot_timer.timeout.connect(save_live_image)
+        shot_timer.start(500)
     if args.video:
         QTimer.singleShot(0, lambda: window.start(str(args.video.resolve())))
     elif args.camera is not None:

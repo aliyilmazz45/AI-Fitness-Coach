@@ -29,6 +29,13 @@ def validate():
     check('only_four_sources',sources=={'seven','rehab24','rehab26','sitting'})
     check('source_references',all(set(e['candidate_dataset_ids'])<=sources-{'sitting'} for e in ex))
     rt=load('configs/runtime.json')
+    product=load('configs/product.json')
+    check('d82_count_only_scope',product['exercise_ids']==ids and product['form_assessment_enabled'] is False
+          and product['error_explanations_enabled'] is False and product['posture_in_active_ui'] is False)
+    check('d82_automatic_with_manual_fallback',product['default_mode']=='automatic' and product['manual_fallback'] is True)
+    tuning=load('configs/counter_tuning.json') if (ROOT/'configs/counter_tuning.json').exists() else {}
+    check('d83_separate_manual_automatic_tuning',all(set(tuning.get(key,{}))<=set(ids) for key in ('manual_overrides','exercise_overrides'))
+          and all(set(v)<= {'amplitude_scale','smoothing_tau_s'} for key in ('manual_overrides','exercise_overrides') for v in tuning.get(key,{}).values()))
     check('runtime13_no_training_capture',rt['num_exercise_classes']==13 and rt['class_schema_version']==3 and rt['training_data_collection_allowed'] is False and rt['local_camera_test_allowed'] is True and rt['record_video_by_default'] is False)
     p=load('configs/posture.json')
     check('posture_time_not_reps',p['mode']=='POSTURE' and p['count_repetitions'] is False and set(p['source_labels'])=={'goodposture','forwardbadposture','backwardbadposture'} and set(p['untrained_runtime_states'])=={'no_person','unmeasurable'})

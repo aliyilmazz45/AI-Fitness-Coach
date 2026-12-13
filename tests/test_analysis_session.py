@@ -41,8 +41,8 @@ class AnalysisSessionTests(unittest.TestCase):
         angles=list(np.r_[np.zeros(10),np.linspace(0,90,20),np.full(10,90),np.linspace(90,0,20),np.zeros(10)])
         last,_=self.feed(s,angles)
         self.assertTrue(last.preparation.measurement_allowed)
-        self.assertEqual(last.counter['total'],1);self.assertEqual(last.counter['unknown'],1)
-        self.assertEqual(last.counter['correct'],0)
+        self.assertEqual(last.counter['total'],1)
+        self.assertNotIn('correct',last.counter);self.assertIsNone(last.form)
         final=s.finish();self.assertFalse(final.preparation.measurement_allowed)
         self.assertEqual(final.counter['total'],1)
 
@@ -77,7 +77,7 @@ class AnalysisSessionTests(unittest.TestCase):
         s.configure(2,'E10',4);r=s.update(None,None,.4,(640,480))
         self.assertEqual(sum(r.posture['durations'].values()),0)
 
-    def test_end_of_stream_records_unfinished_cycle_as_partial(self):
+    def test_end_of_stream_does_not_count_unfinished_cycle(self):
         s=self.session(enabled=True);self.feed(s,[0]*10+[60]*15)
         r=s.finish()
-        self.assertEqual(r.counter['total'],0);self.assertEqual(r.counter['partial'],1)
+        self.assertEqual(r.counter['total'],0);self.assertEqual(r.counter['partial'],0)

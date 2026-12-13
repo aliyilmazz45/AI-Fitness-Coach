@@ -1,0 +1,26 @@
+{
+  "schema": "recognition_counter_product_v1",
+  "decision": "D82",
+  "status": "active",
+  "exercise_ids": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13"
+  ],
+  "default_mode": "automatic",
+  "form_assessment_enabled": false,
+  "error_explanations_enabled": false,
+  "posture_in_active_ui": false,
+  "manual_fallback": true,
+  "training_collection": false
+}

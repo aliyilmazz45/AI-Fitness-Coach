@@ -67,28 +67,16 @@ class SourceWorkerTests(unittest.TestCase):
             process.terminate.assert_called_once();self.assertEqual(received,[])
 
 
-class SourceDisplayTests(unittest.TestCase):
+class RetiredSourceDisplayTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.app=QApplication.instance() or QApplication([])
-    def test_result_waits_for_full_playback_and_context_change_discards_it(self):
+    def test_existing_video_does_not_launch_retired_form_analysis(self):
         w=CoachWindow(ROOT,ROOT/'models/not_loaded.task')
         try:
-            revision=w.source_revision;w.on_source_result(revision,result())
-            self.assertEqual(w.source_result_status.text(),'');self.assertIsNone(w.last_source_result)
-            w.source_playback_complete=True;w.show_source_result_if_complete()
-            self.assertIn('3 koşullu tekrar',w.source_result_status.text())
-            self.assertIsNone(w.last_analysis) # Offline result never enters live counters.
-            w.reset_preparation();w.on_source_result(revision,result())
-            self.assertEqual(w.source_result_status.text(),'');self.assertIsNone(w.last_source_result)
-        finally:w.close()
-
-    def test_natural_end_keeps_result_early_stop_discards_it(self):
-        for stopped in [False,True]:
-            w=CoachWindow(ROOT,ROOT/'models/not_loaded.task')
-            try:
-                w.on_source_result(w.source_revision,result());w.stopping=stopped
-                w.worker=SimpleNamespace(source_completed=True,take_latest=lambda:None,final_analysis=None,processed_frames=2,deleteLater=lambda:None)
-                w.on_finished()
-                self.assertEqual(w.last_source_result is not None,not stopped)
-                self.assertEqual(w.source_playback_complete,not stopped)
-            finally:w.worker=None;w.close()
+            with patch('ai_fitness_coach.ui.window.CaptureWorker') as worker:
+                w.start('existing_validation_video.mp4')
+                worker.return_value.start.assert_called_once()
+                self.assertEqual(w.source_jobs,set())
+                self.assertFalse(hasattr(w,'start_source_analysis'))
+                self.assertTrue(w.source_result_status.isHidden())
+        finally:w.worker=None;w.close()

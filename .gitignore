@@ -114,3 +114,9 @@ credentials*.json
 # Public archive summaries: no participant-level output.
 !/docs/ARCHIVE_AND_RECOVERY.md
 !/docs/ARCHIVE_RESULTS.json
+
+# Archived experiment launchers and count-only configuration.
+!/Egitimi_Baslat.cmd
+!/Egitimi_Devam_Ettir.cmd
+!/Sayac_Sonuclarini_Ac.cmd
+!/Sonuclari_Ac.cmd

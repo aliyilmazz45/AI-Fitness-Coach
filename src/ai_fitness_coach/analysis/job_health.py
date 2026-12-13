@@ -36,6 +36,16 @@ def inspect_job(directory, *, now=None, stale_after_s=60.):
 
 def background_status(root):
     root = Path(root)
+    current = inspect_job(root / 'results/recognition_counter')
+    if current['report'] is not None:
+        state = current['observed_status']
+        stage = current['report'].get('stage', '')
+        if state == 'running':
+            return f'Tanima ve sayac deneyi calisiyor: {stage}.'
+        if state == 'complete':
+            return 'Tanima ve sayac deneyi tamamlandi. Sonuclari_Ac.cmd ile raporu acabilirsin.'
+        if state in {'failed','interrupted_no_writer','running_heartbeat_stale'}:
+            return 'Tanima/sayac zinciri durdu veya kaydi gecikti; results/recognition_counter/latest.json kontrol edilmeli.'
     raw = inspect_job(root / 'results/rehab26_current_rgb')
     pipeline = inspect_job(root / 'results/current13_pipeline')
     lifecycle = inspect_job(root / 'results/current13_lifecycle')

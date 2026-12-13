@@ -157,7 +157,7 @@ class LiveRecognitionTests(unittest.TestCase):
         r = LiveRecognizer()
         pose = SignalAndFormTests().pose()
         state = None
-        for k in range(150):
+        for k in range(int((r.window_s + 1) * FPS)):
             state = r.update(pose, k / FPS)
         self.assertEqual(state["label"], "rest")
 
