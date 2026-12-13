@@ -87,3 +87,8 @@ Some tests need local artifacts or optional training dependencies; the recorded 
 Existing sources include Seven Fitness V3, REHAB24-6 and REHAB26-ViewAngles; UL-RED was used for separate external counting checks. Data/model terms are separate from repository code, including academic/non-commercial restrictions where applicable. No project source-code license has been selected. Dataset provenance and license notes do not grant unrestricted redistribution or commercial use of trained artifacts.
 
 The planned course PDF/PPTX and full product acceptance were not completed. The repository remains available to document the implementation and research work.
+
+
+## Final preservation - 13 December 2026
+
+Local development files are being removed at the author's request. Published source/models and sanitized development results remain available. See [archive and recovery](docs/ARCHIVE_AND_RECOVERY.md), [aggregate measurements](docs/ARCHIVE_RESULTS.json), and the separate [recognition/count-only experiment branch](https://github.com/aliyilmazz45/AI-Fitness-Coach/tree/archive/recognition-counter-20261213). The main implementation remains the D81 shutdown snapshot.

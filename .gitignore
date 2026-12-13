@@ -110,3 +110,7 @@ credentials*.json
 *.pptx
 *.csv
 !/tests/test_cases.csv
+
+# Public archive summaries: no participant-level output.
+!/docs/ARCHIVE_AND_RECOVERY.md
+!/docs/ARCHIVE_RESULTS.json
